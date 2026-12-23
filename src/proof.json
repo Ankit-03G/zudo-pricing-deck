@@ -1,0 +1,30 @@
+{
+ "title": "Proof of every price \u00b7 OpenDirector for Zudo",
+ "meta": "Proof of every price \u00b7 23 Dec 2026",
+ "order": [
+  "p_26f",
+  "p_26",
+  "p_25f",
+  "p_25",
+  "p_omni",
+  "p_mini",
+  "p_k4",
+  "p_k45",
+  "p_img",
+  "sources"
+ ],
+ "sections": [
+  {
+   "name": "Video",
+   "start": "p_26f"
+  },
+  {
+   "name": "Pictures",
+   "start": "p_img"
+  },
+  {
+   "name": "Sources",
+   "start": "sources"
+  }
+ ]
+}

@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Proof of every price · OpenDirector for Zudo</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&family=JetBrains+Mono:wght@500&display=swap">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;background:#000;overflow:hidden}
+#stage{position:absolute;left:50%;top:50%;width:1920px;height:1080px;transform-origin:center center}
+#stage>section{position:absolute;inset:0;width:1920px;height:1080px;overflow:hidden;opacity:0;visibility:hidden;transition:opacity .4s ease,visibility 0s linear .4s}
+#stage>section.on{opacity:1;visibility:visible;transition:opacity .4s ease}
+#stage>section:not(.on) *{animation:none!important}
+:root{--ink:#070708;--panel:#111114;--panel2:#17171b;--line:#26262e;--text:#f6f6f8;--mute:#9d9daa;--pink:#ff3d8b;--violet:#9b7bf2;--paper:#f4f3f1}
+#stage>section{background:var(--ink);color:var(--text);isolation:isolate;font-family:'DM Sans',system-ui,sans-serif}
+#stage>section::after{content:"";position:absolute;inset:0;pointer-events:none;z-index:20;background:radial-gradient(ellipse at center,transparent 55%,rgba(0,0,0,.45) 100%)}
+.gridov{position:absolute;inset:0;z-index:-1;pointer-events:none;background-image:linear-gradient(rgba(255,255,255,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.045) 1px,transparent 1px);background-size:64px 64px;background-position:-1px -1px}
+.glow{position:absolute;z-index:-1;border-radius:50%;filter:blur(120px);pointer-events:none}
+.grain{position:absolute;inset:-50%;z-index:21;pointer-events:none;opacity:.05;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");animation:grain 1s steps(6) infinite}
+@keyframes grain{0%{transform:translate(0,0)}20%{transform:translate(-3%,2%)}40%{transform:translate(2%,-3%)}60%{transform:translate(-2%,-1%)}80%{transform:translate(3%,3%)}100%{transform:translate(0,0)}}
+.mono{font-family:'JetBrains Mono',ui-monospace,Menlo,monospace;text-transform:uppercase;letter-spacing:.14em}
+.top{position:absolute;left:96px;right:96px;top:52px;display:flex;align-items:center;justify-content:space-between;z-index:30}
+.lock{display:flex;align-items:center;gap:22px}.lock img{height:38px;width:auto;display:block}.lock .vama{height:46px}.lock .x{font-family:'JetBrains Mono',monospace;font-size:22px;color:var(--mute)}
+.top .meta{font-size:18px;color:var(--mute)}
+.foot{position:absolute;left:96px;right:96px;bottom:44px;display:flex;align-items:center;gap:28px;z-index:30}
+.foot .num{font-size:18px;color:var(--mute);white-space:nowrap}.foot .num b{color:var(--text);font-weight:500}
+.foot .bar{flex:1;height:3px;background:rgba(255,255,255,.12);border-radius:2px;overflow:hidden}.foot .bar i{display:block;height:100%;background:var(--pink)}
+.foot .sect{font-size:18px;color:var(--pink);white-space:nowrap}
+/* type */
+.kick{font-family:'JetBrains Mono',monospace;text-transform:uppercase;letter-spacing:.14em;font-size:22px;color:var(--pink);display:block;margin-bottom:18px}
+h1,h2{font-family:'Anton','Impact','Arial Narrow',sans-serif;font-weight:400;text-transform:uppercase;letter-spacing:.005em;line-height:.9;margin:0}
+h2{font-size:92px}
+h3{font-family:'DM Sans',sans-serif;font-weight:700;margin:0}
+p{margin:0}
+em{font-style:normal;color:var(--pink)}
+.hd{position:absolute;left:96px;right:96px;top:150px;display:flex;align-items:flex-end;justify-content:space-between;gap:48px;z-index:5}
+.hd .side{font-size:26px;line-height:1.4;color:var(--mute);max-width:560px;text-align:right}
+.body{position:absolute;left:96px;right:96px;top:330px;bottom:120px;z-index:5}
+
+/* zudo pricing */
+h2{font-size:84px;line-height:.98}
+.body{top:330px;bottom:112px}
+.hd .side{font-size:27px;max-width:620px}
+.hd .side b{color:var(--text)}
+.fine{position:absolute;left:0;right:0;bottom:0;font-size:20px;line-height:1.42;color:#a3a3b0}
+.fine b{color:#d9d9e2;font-weight:700}
+.s-cover .copy{position:absolute;left:96px;top:210px;width:1020px;z-index:5}
+.s-cover .lockup{display:flex;align-items:center;gap:30px;margin-bottom:60px}
+.s-cover .od{height:58px}.s-cover .zu{height:78px;border-radius:18px}.s-cover .x{font:500 32px 'JetBrains Mono',monospace;color:var(--mute)}
+.s-cover .zn{font-size:46px;font-weight:700}
+.s-cover h1{font-size:138px;line-height:.98}
+.s-cover .sub{font-size:33px;line-height:1.4;color:#e6e6ec;margin-top:42px;max-width:900px}
+.ph{position:absolute;border-radius:26px;overflow:hidden;border:2px solid rgba(255,255,255,.14);box-shadow:0 40px 80px rgba(0,0,0,.6)}
+.ph img{width:100%;height:100%;object-fit:cover;display:block}
+/* format cards */
+.fc{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;height:565px}
+.fc>div{background:var(--panel);border:1.5px solid var(--line);border-radius:24px;overflow:hidden;display:flex;flex-direction:column}
+.fc .main{border:2.5px solid var(--pink)}
+.fc .im{height:196px;position:relative}.fc .im img{width:100%;height:100%;object-fit:cover;object-position:50% 28%;display:block}
+.fc .im span{position:absolute;left:18px;top:16px;background:var(--pink);color:#070708;font-weight:700;font-size:20px;border-radius:99px;padding:6px 16px}
+.fc .t{padding:24px 28px;display:flex;flex-direction:column;flex:1}
+.fc h3{font-size:31px;line-height:1.18;min-height:74px}
+.fc .m{font-size:27px;font-weight:700;color:var(--pink);margin-top:14px;line-height:1.25}
+.fc .r{font-size:22px;color:#c4c4cf;margin-top:6px;line-height:1.35}
+.fc .p{margin-top:auto;font-family:'Anton',Impact,sans-serif;font-size:72px;line-height:1.05}
+.fc .p small{display:block;font:500 21px 'DM Sans',sans-serif;color:var(--mute);margin-top:6px}
+/* tables */
+table{border-collapse:separate;border-spacing:0;width:100%;font-size:29px}
+th{font-size:23px;font-weight:700;text-align:right;color:#c9c9d3;padding:12px 26px 16px;border-bottom:2px solid var(--line);vertical-align:bottom;line-height:1.25}
+th small{display:block;font-weight:400;font-size:19px;color:var(--mute)}
+th:first-child,td:first-child{text-align:left;padding-left:6px}
+td{padding:var(--rp,17px) 26px;text-align:right;border-bottom:1.5px solid var(--line);color:#d2d2db;font-variant-numeric:tabular-nums;vertical-align:middle}
+td b{color:var(--text);font-weight:700}
+td:first-child small{color:var(--mute);font-size:23px;margin-left:12px}
+td .n{display:block;font-size:18px;color:var(--mute);line-height:1.2;margin-top:2px}
+td.na{color:#7d7d89;font-size:22px}
+.o{background:rgba(255,61,139,.10);color:var(--text)!important;font-weight:700}
+th.o{border-radius:16px 16px 0 0;color:var(--pink)!important}
+td.o{font-size:33px}
+.lo{color:#4fe3a1!important;font-weight:700}
+.key{display:inline-block;width:15px;height:15px;border-radius:4px;background:#4fe3a1;margin-right:9px;vertical-align:-1px}
+/* voiceover */
+.vo{display:grid;grid-template-columns:330px 1fr;gap:44px;height:590px}
+.vo .pic{border-radius:24px;overflow:hidden;border:2px solid rgba(255,255,255,.14)}.vo .pic img{width:100%;height:100%;object-fit:cover;display:block}
+.op{display:grid;grid-template-columns:1fr 210px;align-items:center;gap:30px;padding:23px 32px;background:var(--panel);border:1.5px solid var(--line);border-radius:20px;margin-bottom:18px}
+.op.pk{border:2.5px solid var(--pink)}
+.op h3{font-size:32px}.op h3 i{font-style:normal;color:var(--pink)}
+.op p{font-size:24px;line-height:1.4;color:#c4c4cf;margin-top:6px}
+.op .v{font-family:'Anton',Impact,sans-serif;font-size:66px;text-align:right;line-height:1}
+.op .v small{display:block;font:500 19px 'DM Sans',sans-serif;color:var(--mute);margin-top:8px}
+/* bars */
+.bg{display:grid;grid-template-columns:1fr 1fr;gap:26px 60px}
+.bg h3{font-size:29px;margin-bottom:12px}.bg h3 small{font-size:21px;font-weight:400;color:var(--mute);margin-left:10px}
+.b{display:grid;grid-template-columns:150px 1fr;align-items:center;gap:16px;height:41px;font-size:22px;color:#c4c4cf}
+.b div{display:flex;align-items:center;gap:13px}.b i{display:block;height:27px;border-radius:0 6px 6px 0;background:#4a4a57}
+.b.od{color:var(--text);font-weight:700}.b.od i{background:var(--pink)}
+.b em{color:var(--text);font-weight:700;white-space:nowrap}.b.na em{color:#8b8b97;font-weight:400}
+/* start */
+.st{display:grid;grid-template-columns:repeat(3,1fr);gap:26px}
+.st>div{background:var(--panel);border:1.5px solid var(--line);border-radius:24px;padding:38px 40px;min-height:330px}
+.st .no{font-family:'Anton',Impact,sans-serif;font-size:64px;color:var(--pink);line-height:1}
+.st h3{font-size:35px;margin:22px 0 12px}.st p{font-size:26px;line-height:1.45;color:#c4c4cf}
+.link{display:inline-block;margin-top:44px;background:var(--pink);color:#070708;font-weight:700;font-size:32px;border-radius:99px;padding:18px 42px;text-decoration:none}
+.src{font-size:25px;line-height:1.5}.src td{text-align:left;padding:15px 26px 15px 6px;font-size:25px}.src td:first-child{font-weight:700;color:var(--text);width:250px;vertical-align:top}
+.src a{color:var(--pink);text-decoration:none}
+.fc .im img.talking{object-position:50% 48%}.fc .im img.vo{object-position:50% 40%}.fc .im img.animated{object-position:50% 24%}
+
+/* v2 charts: ours pink, everyone else grey */
+.two{display:grid;grid-template-columns:1fr 1fr;gap:70px;align-content:start}
+.pich{display:grid;grid-template-columns:300px 1fr;gap:80px;align-content:start}.pich .pic{width:300px;height:500px;border-radius:24px;overflow:hidden;border:2px solid #ff3d8b}.pich .pic img{width:100%;height:100%;object-fit:cover;display:block}
+.ch h3{font-size:40px;font-weight:700;margin:0 0 30px;line-height:1.2}.ch h3 small{display:block;font-size:26px;font-weight:400;color:#a9a9b6;margin-top:6px}
+.br{display:grid;grid-template-columns:210px 1fr;align-items:center;gap:20px;height:78px;font-size:28px;color:#c9c9d3}.ch.wide .br{grid-template-columns:400px 1fr;height:84px}
+.br>div{display:flex;align-items:center;gap:18px;white-space:nowrap}.br i{display:block;height:42px;background:#6b6b78;border-radius:0 6px 6px 0}.br em{font-style:normal;font-size:32px;font-weight:500;color:#e6e6ec}.br u{text-decoration:none;font-size:24px;color:#a9a9b6}
+.br.me{color:#fff;font-weight:700}.br.me i{background:#ff3d8b;height:54px}.br.me em{font-family:Anton,Impact,sans-serif;font-weight:400;font-size:50px;color:#fff}
+table.grid{width:100%;border-collapse:separate;border-spacing:7px;font-size:26px;table-layout:fixed}table.grid th{font-size:26px;font-weight:700;color:#fff;text-align:center;padding:2px 0 6px;border:0}table.grid td{height:48px;padding:0 18px;border:0;border-radius:10px;text-align:center;white-space:nowrap}table.grid td:first-child{text-align:left;font-weight:700;padding-left:0;color:#fff}
+.g0{color:#777784;background:#0e0e11}.g1{background:#24242b;color:#d5d5de}.g2{background:#a3205a;color:#fff;font-weight:700}.g3{background:#1d4f86;color:#fff;font-weight:700}.grid td b{margin-right:12px}
+svg.ln{width:1728px;height:580px;display:block}svg.ln text{font:26px 'DM Sans',sans-serif;fill:#a9a9b6}svg.ln .lb{font-size:30px;font-weight:700;fill:#fff}svg.ln .zn{font-size:32px;font-weight:700;fill:#fff}svg.ln .dim{fill:#a9a9b6}
+.col{display:grid;grid-template-columns:repeat(6,1fr);gap:28px;height:540px;align-items:end}.cb{text-align:center}.cb em{display:block;font:400 58px Anton,Impact,sans-serif;color:#fff;margin-bottom:12px}.cb i{display:block;width:150px;margin:0 auto;background:#6b6b78;border-radius:8px 8px 0 0}.cb.lo b{color:#fff!important}.cb.lo span{font-weight:400!important}.cb.lo i{background:#ff3d8b}.cb b{display:block;font-size:28px;margin-top:18px}.cb span{display:block;font-size:24px;color:#a9a9b6;height:62px;line-height:1.25}
+.allp table{font-size:23px}.allp td,.allp th{line-height:1.25}.allp td .n{display:inline!important;margin-left:10px}.allp td .n::before{content:"("}.allp td .n::after{content:")"}
+
+/* proof cards */
+.pg{display:grid;grid-template-columns:repeat(6,1fr);gap:22px}.pf{grid-column:span 2;background:var(--panel);border:1.5px solid var(--line);border-radius:20px;padding:20px 22px;display:flex;flex-direction:column;gap:14px;height:306px}.pf.me{border:2.5px solid var(--pink)}
+.pf .pt{display:flex;justify-content:space-between;align-items:center;font-size:27px}.pf .pt em{font:400 44px Anton,Impact,sans-serif;color:#fff;line-height:1}.pf.me .pt em{color:var(--pink)}
+.pf img{width:100%;height:158px;object-fit:contain;object-position:0 50%;border-radius:8px;display:block}.pf p{font-size:23px;line-height:1.3;color:#d2d2db;margin-top:auto}.pf .np{flex:1;display:flex;align-items:center;font-size:26px;color:#8b8b97;margin:0}
+.pg.five{grid-template-columns:repeat(5,1fr)}.pg.five .pt{font-size:25px}.pg.five .pt em{font-size:36px}.pg.five .pf{grid-column:span 1;height:470px}.pg.five .pf img{height:290px}
+/* column charts */
+.cc{display:grid;gap:14px;align-items:end;height:460px;border:0}.cc>div{text-align:center}.cc em{display:block;font-style:normal;font-size:28px;font-weight:500;color:#e6e6ec;margin-bottom:10px}.cc i{display:block;width:92px;margin:0 auto;background:#6b6b78;border-radius:8px 8px 0 0}.cc b{display:block;font-size:20px;font-weight:500;color:#c9c9d3;padding-top:12px;border-top:2px solid #3a3a44;margin:0 -7px}
+.cc .me em{font:400 46px Anton,Impact,sans-serif;color:#fff}.cc .me i{background:#ff3d8b}.cc .me b{color:#fff;font-weight:700}
+.two .ch h3{margin-bottom:12px}.fine a{color:var(--pink)}
+
+#lb{position:fixed;inset:0;z-index:200;background:rgba(0,0,0,.92);display:none;align-items:center;justify-content:center;flex-direction:column;gap:12px}
+#lb.on{display:flex}#lb video{max-width:92vw;max-height:86vh;border-radius:12px;background:#000}
+#lb .x{font:12px 'JetBrains Mono',monospace;color:#888;letter-spacing:.08em}
+.hint{position:fixed;right:14px;bottom:10px;font:12px 'JetBrains Mono',monospace;color:#555;z-index:99;letter-spacing:.06em}
+</style></head><body>
+<div id="stage">
+<section><div class="gridov"></div><div class="top"><div class="lock"><img src="assets/logos/od-white.png" alt="OpenDirector"></div><span class="mono meta">Proof of every price · 23 Dec 2026</span></div><div class="hd"><div><span class="kick">Proof · 10-second clip, 720p</span><h2>Seedance 2.6 Flash</h2></div></div><div class="body"><div class="pg"><div class="pf me"><div class="pt"><b>OpenDirector</b><em>$1.12</em></div><img src="assets/proof/d_26f.jpg" alt="OpenDirector screen"><p>1.12 credits × $1</p></div><div class="pf "><div class="pt"><b>Higgsfield</b><em>$1.29</em></div><img src="assets/proof/h_26f.jpg" alt="Higgsfield screen"><p>30 credits × $129 ÷ 3,000</p></div><div class="pf "><div class="pt"><b>Magnific</b><em>$1.27</em></div><img src="assets/proof/m_26f.jpg" alt="Magnific screen"><p>1,800 credits for 10 s × ₹7,350 ÷ 112,500 = ₹118</p></div><div class="pf "><div class="pt"><b>Lemonpeel</b><em>–</em></div><p class="np">Not checked yet</p><p>We have not read its price for this model yet.</p></div><div class="pf "><div class="pt"><b>fal</b><em>$2.03</em></div><img src="assets/proof/f_26f.jpg" alt="fal screen"><p>$0.0094 × 216 (10 s of 720p is 216,000 tokens)</p></div><div class="pf "><div class="pt"><b>OpenRouter</b><em>$1.07</em></div><img src="assets/proof/o_26f.jpg" alt="OpenRouter screen"><p>$0.10152 × 10 seconds + 5.5% card fee</p></div></div></div><div class="foot"><span class="mono num"><b>01</b> / 10</span><div class="bar"><i style="width:10.0%"></i></div><span class="mono sect">Video</span></div><div class="grain"></div></section>
+<section><div class="gridov"></div><div class="top"><div class="lock"><img src="assets/logos/od-white.png" alt="OpenDirector"></div><span class="mono meta">Proof of every price · 23 Dec 2026</span></div><div class="hd"><div><span class="kick">Proof · 10-second clip, 720p</span><h2>Seedance 2.6</h2></div></div><div class="body"><div class="pg"><div class="pf me"><div class="pt"><b>OpenDirector</b><em>$2.78</em></div><img src="assets/proof/d_26.jpg" alt="OpenDirector screen"><p>2.78 credits × $1</p></div><div class="pf "><div class="pt"><b>Higgsfield</b><em>$3.44</em></div><img src="assets/proof/h_26.jpg" alt="Higgsfield screen"><p>80 credits × $129 ÷ 3,000</p></div><div class="pf "><div class="pt"><b>Magnific</b><em>$3.24</em></div><img src="assets/proof/m_26.jpg" alt="Magnific screen"><p>4,600 credits for 10 s × ₹7,350 ÷ 112,500 = ₹301</p></div><div class="pf "><div class="pt"><b>Lemonpeel</b><em>–</em></div><p class="np">Not checked yet</p><p>We have not read its price for this model yet.</p></div><div class="pf "><div class="pt"><b>fal</b><em>$5.05</em></div><img src="assets/proof/f_26.jpg" alt="fal screen"><p>$0.0234 × 216 (10 s of 720p is 216,000 tokens)</p></div><div class="pf "><div class="pt"><b>OpenRouter</b><em>$2.67</em></div><img src="assets/proof/o_26.jpg" alt="OpenRouter screen"><p>$0.25272 × 10 seconds + 5.5% card fee</p></div></div></div><div class="foot"><span class="mono num"><b>02</b> / 10</span><div class="bar"><i style="width:20.0%"></i></div><span class="mono sect">Video</span></div><div class="grain"></div></section>
+<section><div class="gridov"></div><div class="top"><div class="lock"><img src="assets/logos/od-white.png" alt="OpenDirector"></div><span class="mono meta">Proof of every price · 23 Dec 2026</span></div><div class="hd"><div><span class="kick">Proof · 10-second clip, 720p</span><h2>Seedance 2.5 Flash</h2></div></div><div class="body"><div class="pg"><div class="pf me"><div class="pt"><b>OpenDirector</b><em>$1.66</em></div><img src="assets/proof/d_25f.jpg" alt="OpenDirector screen"><p>1.66 credits × $1</p></div><div class="pf "><div class="pt"><b>Higgsfield</b><em>$2.15</em></div><img src="assets/proof/h_25f.jpg" alt="Higgsfield screen"><p>50 credits × $129 ÷ 3,000</p></div><div class="pf "><div class="pt"><b>Magnific</b><em>–</em></div><p class="np">No price shown</p><p>It shows no price for this model at this size.</p></div><div class="pf "><div class="pt"><b>Lemonpeel</b><em>$6.52</em></div><p class="np">“Generate (3,024 credits)”, read in its app on 16 Dec</p><p>3,024 credits × ₹8,999 ÷ 45,000 = ₹605</p></div><div class="pf "><div class="pt"><b>fal</b><em>$3.02</em></div><img src="assets/proof/f_25f.jpg" alt="fal screen"><p>$0.3024 × 10 seconds</p></div><div class="pf "><div class="pt"><b>OpenRouter</b><em>$1.60</em></div><img src="assets/proof/o_25f.jpg" alt="OpenRouter screen"><p>$0.1512 × 10 seconds + 5.5% card fee</p></div></div></div><div class="foot"><span class="mono num"><b>03</b> / 10</span><div class="bar"><i style="width:30.0%"></i></div><span class="mono sect">Video</span></div><div class="grain"></div></section>
+<section><div class="gridov"></div><div class="top"><div class="lock"><img src="assets/logos/od-white.png" alt="OpenDirector"></div><span class="mono meta">Proof of every price · 23 Dec 2026</span></div><div class="hd"><div><span class="kick">Proof · 10-second clip, 720p</span><h2>Seedance 2.5</h2></div></div><div class="body"><div class="pg"><div class="pf me"><div class="pt"><b>OpenDirector</b><em>$2.54</em></div><img src="assets/proof/d_25.jpg" alt="OpenDirector screen"><p>2.54 credits × $1</p></div><div class="pf "><div class="pt"><b>Higgsfield</b><em>$3.01</em></div><img src="assets/proof/h_25.jpg" alt="Higgsfield screen"><p>70 credits × $129 ÷ 3,000</p></div><div class="pf "><div class="pt"><b>Magnific</b><em>–</em></div><p class="np">No price shown</p><p>It shows no price for this model at this size.</p></div><div class="pf "><div class="pt"><b>Lemonpeel</b><em>$10.19</em></div><p class="np">Generate button read in its app on 16 Dec: 2,365 credits for 5 seconds</p><p>4,730 credits × ₹8,999 ÷ 45,000 = ₹946</p></div><div class="pf "><div class="pt"><b>fal</b><em>$4.73</em></div><img src="assets/proof/f_25.jpg" alt="fal screen"><p>$0.473 × 10 seconds</p></div><div class="pf "><div class="pt"><b>OpenRouter</b><em>$2.44</em></div><img src="assets/proof/o_25.jpg" alt="OpenRouter screen"><p>$0.23112 × 10 seconds + 5.5% card fee</p></div></div></div><div class="foot"><span class="mono num"><b>04</b> / 10</span><div class="bar"><i style="width:40.0%"></i></div><span class="mono sect">Video</span></div><div class="grain"></div></section>
+<section><div class="gridov"></div><div class="top"><div class="lock"><img src="assets/logos/od-white.png" alt="OpenDirector"></div><span class="mono meta">Proof of every price · 23 Dec 2026</span></div><div class="hd"><div><span class="kick">Proof · 10-second clip, 720p</span><h2>Omni Flash 1.2</h2></div></div><div class="body"><div class="pg"><div class="pf me"><div class="pt"><b>OpenDirector</b><em>$0.71</em></div><img src="assets/proof/d_omni.jpg" alt="OpenDirector screen"><p>0.71 credits × $1</p></div><div class="pf "><div class="pt"><b>Higgsfield</b><em>$0.97</em></div><img src="assets/proof/h_omni.jpg" alt="Higgsfield screen"><p>22.5 credits × $129 ÷ 3,000</p></div><div class="pf "><div class="pt"><b>Magnific</b><em>–</em></div><p class="np">No price shown</p><p>It shows no price for this model at this size.</p></div><div class="pf "><div class="pt"><b>Lemonpeel</b><em>$1.77</em></div><p class="np">“Generate (820 credits)”, read in its app on 16 Dec</p><p>820 credits × ₹8,999 ÷ 45,000 = ₹164</p></div><div class="pf "><div class="pt"><b>fal</b><em>$0.82</em></div><img src="assets/proof/f_omni.jpg" alt="fal screen"><p>$0.0819 × 10 seconds</p></div><div class="pf "><div class="pt"><b>OpenRouter</b><em>$0.73</em></div><img src="assets/proof/o_omni.jpg" alt="OpenRouter screen"><p>$0.3475 for 5 seconds × 2 + 5.5% card fee</p></div></div></div><div class="foot"><span class="mono num"><b>05</b> / 10</span><div class="bar"><i style="width:50.0%"></i></div><span class="mono sect">Video</span></div><div class="grain"></div></section>
+<section><div class="gridov"></div><div class="top"><div class="lock"><img src="assets/logos/od-white.png" alt="OpenDirector"></div><span class="mono meta">Proof of every price · 23 Dec 2026</span></div><div class="hd"><div><span class="kick">Proof · 10-second clip, 720p</span><h2>Seedance 2.0 Mini</h2></div></div><div class="body"><div class="pg"><div class="pf me"><div class="pt"><b>OpenDirector</b><em>$0.76</em></div><img src="assets/proof/d_mini.jpg" alt="OpenDirector screen"><p>0.76 credits × $1</p></div><div class="pf "><div class="pt"><b>Higgsfield</b><em>$1.07</em></div><img src="assets/proof/h_mini.jpg" alt="Higgsfield screen"><p>25 credits × $129 ÷ 3,000</p></div><div class="pf "><div class="pt"><b>Magnific</b><em>–</em></div><p class="np">No price shown</p><p>It shows no price for this model at this size.</p></div><div class="pf "><div class="pt"><b>Lemonpeel</b><em>$3.34</em></div><p class="np">“Generate (1,550 credits)”, read in its app on 16 Dec</p><p>1,550 credits × ₹8,999 ÷ 45,000 = ₹310</p></div><div class="pf "><div class="pt"><b>fal</b><em>$1.55</em></div><img src="assets/proof/f_mini.jpg" alt="fal screen"><p>$0.1547 × 10 seconds</p></div><div class="pf "><div class="pt"><b>OpenRouter</b><em>$0.80</em></div><img src="assets/proof/o_mini.jpg" alt="OpenRouter screen"><p>$0.0756 × 10 seconds + 5.5% card fee</p></div></div></div><div class="foot"><span class="mono num"><b>06</b> / 10</span><div class="bar"><i style="width:60.0%"></i></div><span class="mono sect">Video</span></div><div class="grain"></div></section>
+<section><div class="gridov"></div><div class="top"><div class="lock"><img src="assets/logos/od-white.png" alt="OpenDirector"></div><span class="mono meta">Proof of every price · 23 Dec 2026</span></div><div class="hd"><div><span class="kick">Proof · 10-second clip, 1080p</span><h2>Kling 4.0</h2></div></div><div class="body"><div class="pg"><div class="pf me"><div class="pt"><b>OpenDirector</b><em>$2.82</em></div><img src="assets/proof/d_k4.jpg" alt="OpenDirector screen"><p>2.82 credits × $1</p></div><div class="pf "><div class="pt"><b>Higgsfield</b><em>$1.61</em></div><img src="assets/proof/h_k4.jpg" alt="Higgsfield screen"><p>37.5 credits × $129 ÷ 3,000</p></div><div class="pf "><div class="pt"><b>Magnific</b><em>$1.97</em></div><img src="assets/proof/m_k4.jpg" alt="Magnific screen"><p>2,800 credits for 10 s × ₹7,350 ÷ 112,500 = ₹183</p></div><div class="pf "><div class="pt"><b>Lemonpeel</b><em>$5.06</em></div><p class="np">“Generate (2,350 credits)”, read in its app on 16 Dec</p><p>2,350 credits × ₹8,999 ÷ 45,000 = ₹470</p></div><div class="pf "><div class="pt"><b>fal</b><em>$2.35</em></div><img src="assets/proof/f_k4.jpg" alt="fal screen"><p>$0.235 × 10 seconds</p></div><div class="pf "><div class="pt"><b>OpenRouter</b><em>–</em></div><p class="np">No price shown</p><p>It does not list Kling.</p></div></div></div><div class="foot"><span class="mono num"><b>07</b> / 10</span><div class="bar"><i style="width:70.0%"></i></div><span class="mono sect">Video</span></div><div class="grain"></div></section>
+<section><div class="gridov"></div><div class="top"><div class="lock"><img src="assets/logos/od-white.png" alt="OpenDirector"></div><span class="mono meta">Proof of every price · 23 Dec 2026</span></div><div class="hd"><div><span class="kick">Proof · 10-second clip, 1080p</span><h2>Kling 4.5 Preview</h2></div></div><div class="body"><div class="pg"><div class="pf me"><div class="pt"><b>OpenDirector</b><em>$2.95</em></div><img src="assets/proof/d_k45.jpg" alt="OpenDirector screen"><p>2.95 credits × $1</p></div><div class="pf "><div class="pt"><b>Higgsfield</b><em>$3.33</em></div><img src="assets/proof/h_k45.jpg" alt="Higgsfield screen"><p>77.5 credits × $129 ÷ 3,000</p></div><div class="pf "><div class="pt"><b>Magnific</b><em>$2.32</em></div><img src="assets/proof/m_k45.jpg" alt="Magnific screen"><p>3,300 credits for 10 s × ₹7,350 ÷ 112,500 = ₹216</p></div><div class="pf "><div class="pt"><b>Lemonpeel</b><em>–</em></div><p class="np">Not checked yet</p><p>We have not read its price for this model yet.</p></div><div class="pf "><div class="pt"><b>fal</b><em>$2.46</em></div><img src="assets/proof/f_k45.jpg" alt="fal screen"><p>$0.246 × 10 seconds</p></div><div class="pf "><div class="pt"><b>OpenRouter</b><em>–</em></div><p class="np">No price shown</p><p>It does not list Kling.</p></div></div></div><div class="foot"><span class="mono num"><b>08</b> / 10</span><div class="bar"><i style="width:80.0%"></i></div><span class="mono sect">Video</span></div><div class="grain"></div></section>
+<section><div class="gridov"></div><div class="top"><div class="lock"><img src="assets/logos/od-white.png" alt="OpenDirector"></div><span class="mono meta">Proof of every price · 23 Dec 2026</span></div><div class="hd"><div><span class="kick">Proof · one 2K picture</span><h2>Seedream and <em>Nano Banana</em></h2></div></div><div class="body"><div class="pg">
+<div class="pf me"><div class="pt"><b>OpenDirector · Seedream</b><em>10.0¢</em></div><img src="assets/proof/d_sd.jpg" alt="OpenDirector · Seedream screen"><p>0.1 credits × $1</p></div><div class="pf "><div class="pt"><b>Higgsfield · Seedream</b><em>12.9¢</em></div><img src="assets/proof/h_sd.jpg" alt="Higgsfield · Seedream screen"><p>3 credits × $129 ÷ 3,000</p></div><div class="pf "><div class="pt"><b>OpenRouter · Seedream</b><em>9.5¢</em></div><img src="assets/proof/o_sd.jpg" alt="OpenRouter · Seedream screen"><p>$0.090 + 5.5% card fee</p></div>
+<div class="pf "><div class="pt"><b>fal · Seedream</b><em>13.5¢</em></div><img src="assets/proof/f_sd.jpg" alt="fal · Seedream screen"><p>$0.135 for a 2048 × 2048 picture</p></div><div class="pf "><div class="pt"><b>Higgsfield · Nano Banana 3</b><em>7.5¢</em></div><img src="assets/proof/h_nb.jpg" alt="Higgsfield · Nano Banana 3 screen"><p>1.75 credits × $129 ÷ 3,000</p></div><div class="pf "><div class="pt"><b>Lemonpeel · Nano Banana 3</b><em>11.0¢</em></div><img src="assets/proof/l_nb.jpg" alt="Lemonpeel · Nano Banana 3 screen"><p>51 credits × ₹8,999 ÷ 45,000 = ₹10.2</p></div>
+</div></div><div class="foot"><span class="mono num"><b>09</b> / 10</span><div class="bar"><i style="width:90.0%"></i></div><span class="mono sect">Pictures</span></div><div class="grain"></div></section>
+<section><div class="gridov"></div><div class="top"><div class="lock"><img src="assets/logos/od-white.png" alt="OpenDirector"></div><span class="mono meta">Proof of every price · 23 Dec 2026</span></div><div class="hd"><div><span class="kick">Backup</span><h2>Where the <em>prices come from</em></h2></div></div><div class="body"><table class="src">
+<tr><td>OpenDirector</td><td>Credits on the Generate button in the app. 1 credit = $1 before tax. In India, ₹112 with GST. <a href="https://opendirector.co/pricing">opendirector.co/pricing</a></td></tr>
+<tr><td>Higgsfield</td><td>Regular credits on its Generate button (the crossed-out number when it shows two) × $129 ÷ 3,000 credits. That is Ultra, monthly, at the price it renews at. <a href="https://higgsfield.ai/pricing">higgsfield.ai/pricing</a></td></tr>
+<tr><td>Magnific</td><td>Credits on its price page × ₹7,350 ÷ 112,500 credits (Pro, monthly, before tax). Its Generate screen hides the credits unless you have a paid plan. <a href="https://www.magnific.com/pricing">magnific.com/pricing</a></td></tr>
+<tr><td>Lemonpeel</td><td>Credits on its Generate button, read on 16 Dec, × ₹8,999 ÷ 45,000 credits (Director, monthly, before tax). Its Enterprise rate is about half of that. <a href="https://www.lemonpeel.ai/pricing">lemonpeel.ai/pricing</a></td></tr>
+<tr><td>fal</td><td>Price on each model’s page. Seedance is billed by tokens: width × height × 24 ÷ 1,024 for each second. <a href="https://fal.ai/models">fal.ai/models</a></td></tr>
+<tr><td>OpenRouter</td><td>Model price + 5.5%. The fee is charged when you buy credits by card, so it is added to every price here. <a href="https://openrouter.ai/pricing">openrouter.ai/pricing</a></td></tr>
+</table><p class="fine">All read on 23 Dec 2026, except Lemonpeel’s credits (16 Dec). Every dollar price is before tax. Magnific and Lemonpeel are converted at $1 = ₹92.82. Clips made from text or pictures, with sound where the model makes it. Using a video as a reference is priced differently on every platform. These prices change often, so check again before you budget. <a href="index.html">Back to the deck</a>.</p></div><div class="foot"><span class="mono num"><b>10</b> / 10</span><div class="bar"><i style="width:100.0%"></i></div><span class="mono sect">Sources</span></div><div class="grain"></div></section>
+</div>
+<div id="lb"><video controls playsinline></video><span class="x">Esc / click outside to close</span></div>
+<div class="hint">← → · F fullscreen</div>
+<script>
+(()=>{
+  const st=document.getElementById('stage'), ss=[...st.children];
+  const fit=()=>{const k=Math.min(innerWidth/1920,innerHeight/1080); st.style.transform=`translate(-50%,-50%) scale(${k})`;};
+  addEventListener('resize',fit); fit();
+  let cur=-1;
+  const go=n=>{n=Math.max(0,Math.min(ss.length-1,n)); if(n===cur) return; if(cur>=0) ss[cur].classList.remove('on'); cur=n; ss[n].classList.add('on');
+    history.replaceState(null,'','#'+(n+1));
+    document.querySelectorAll('#stage video').forEach(v=>{ if(!ss[n].contains(v)) v.pause(); });
+    ss[n].querySelectorAll('video[data-src]').forEach(v=>{ if(!v.src) v.src=v.dataset.src; v.muted=true; v.play().catch(()=>{}); });};
+  go((parseInt(location.hash.slice(1))||1)-1);
+  addEventListener('keydown',e=>{const k=e.key;
+    if(lb.classList.contains('on')){ if(k==='Escape') closeLB(); return; }
+    if(['ArrowRight','PageDown','Enter',' '].includes(k)){e.preventDefault();go(cur+1);}
+    else if(['ArrowLeft','PageUp','Backspace'].includes(k)){e.preventDefault();go(cur-1);}
+    else if(k==='Home')go(0); else if(k==='End')go(ss.length-1);
+    else if(k==='f'||k==='F'){document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen().catch(()=>{});}
+  });
+  const lb=document.getElementById('lb'), lbv=lb.querySelector('video');
+  const closeLB=()=>{ lbv.pause(); lbv.removeAttribute('src'); lbv.load(); lb.classList.remove('on'); };
+  addEventListener('click',e=>{ if(e.target.closest('a')) return;
+    if(lb.classList.contains('on')){ if(!e.target.closest('#lb video')) closeLB(); return; }
+    const vc=e.target.closest('.vc'); if(vc){ const v=vc.querySelector('video'); v.pause(); lbv.src=v.dataset.src; lbv.muted=false; lb.classList.add('on'); lbv.play().catch(()=>{}); return; } go(e.clientX>innerWidth*0.3?cur+1:cur-1); });
+  let tx=null; addEventListener('touchstart',e=>tx=e.touches[0].clientX,{passive:true});
+  addEventListener('touchend',e=>{ if(tx===null) return; const dx=e.changedTouches[0].clientX-tx; if(Math.abs(dx)>40) go(cur+(dx<0?1:-1)); tx=null; });
+})();
+</script>
+</body></html>

@@ -6,24 +6,13 @@
   "grid",
   "s26",
   "s25",
-  "omni",
-  "mini",
+  "daily",
   "kling",
   "images",
-  "minute",
-  "start",
   "all",
+  "minute",
   "p_plans",
-  "p_26f",
-  "p_26",
-  "p_25f",
-  "p_25",
-  "p_omni",
-  "p_mini",
-  "p_k4",
-  "p_k45",
-  "p_img",
-  "sources"
+  "start"
  ],
  "sections": [
   {
@@ -39,16 +28,12 @@
    "start": "minute"
   },
   {
-   "name": "Next step",
-   "start": "start"
-  },
-  {
-   "name": "Backup",
-   "start": "all"
-  },
-  {
    "name": "Proof",
    "start": "p_plans"
+  },
+  {
+   "name": "Next step",
+   "start": "start"
   }
  ]
 }

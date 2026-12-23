@@ -1,7 +1,8 @@
-"""Build index.html (the deck) from src/: deck.json order, deck.css, slides/<id>.html."""
-import json, re, pathlib
+"""Build index.html (deck.json) and proof.html (proof.json) from src/: deck.css, slides/<id>.html."""
+import json, re, pathlib, sys, subprocess
+NAME = sys.argv[1] if len(sys.argv) > 1 else 'deck'
 R = pathlib.Path(__file__).parent
-d = json.loads((R/'src/deck.json').read_text())
+d = json.loads((R/f'src/{NAME}.json').read_text())
 css = (R/'src/deck.css').read_text()
 slides = []
 for i, sid in enumerate(d['order']):
@@ -68,5 +69,6 @@ html,body{{height:100%;background:#000;overflow:hidden}}
 </script>
 </body></html>
 '''
-(R/'index.html').write_text(page)
+(R/('index.html' if NAME == 'deck' else NAME + '.html')).write_text(page)
 print('built', len(slides), 'slides')
+if NAME == 'deck': subprocess.run([sys.executable, __file__, 'proof'], check=True)
