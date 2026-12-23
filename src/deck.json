@@ -3,15 +3,18 @@
  "meta": "OpenDirector \u00b7 Prices for Zudo \u00b7 23 Dec 2026",
  "order": [
   "cover",
-  "formats",
-  "vo",
-  "minute",
-  "newest",
-  "others",
+  "grid",
+  "s26",
+  "s25",
+  "omni",
+  "mini",
+  "even",
+  "kling",
   "images",
-  "plans",
-  "sources",
-  "start"
+  "minute",
+  "start",
+  "all",
+  "sources"
  ],
  "sections": [
   {
@@ -19,24 +22,20 @@
    "start": "cover"
   },
   {
-   "name": "Your formats",
-   "start": "formats"
+   "name": "Compare",
+   "start": "grid"
   },
   {
-   "name": "Price comparison",
-   "start": "newest"
-  },
-  {
-   "name": "Plans",
-   "start": "plans"
-  },
-  {
-   "name": "Sources",
-   "start": "sources"
+   "name": "Your budget",
+   "start": "minute"
   },
   {
    "name": "Next step",
    "start": "start"
+  },
+  {
+   "name": "Backup",
+   "start": "all"
   }
  ]
 }
