@@ -8,7 +8,7 @@
   "seedance_tokens_per_second": "width*height*24/1024: 720p 21600",
   "higgsfield_credits": "regular credits on its Generate button (the crossed-out number when a sale is on), 10-second clip",
   "lemonpeel_per_credit_inr": "8999/45000 (Director, monthly, before tax)",
-  "lemonpeel_credits": "Generate button in its app, read 16 Dec 2026 (Seedance 2.5 720p doubled from 5 s)"
+  "lemonpeel_credits": "Generate button in its app, 10-second clip, read 23 Dec 2026 (pictures 16 Dec 2026). Seedance 2.6 Flash is not in its model list. Kling 4.5 shows no sound switch."
  },
  "video_per_second": {
   "Seedance 2.6 Flash|720p": {
@@ -35,7 +35,8 @@
    "or_tok": [
     0.0117,
     21600
-   ]
+   ],
+   "lp_cr": 488
   },
   "Gemini Omni Flash 1.2|720p": {
    "od": 0.07065,
@@ -72,7 +73,7 @@
     0.0107,
     21600
    ],
-   "lp_cr": 473
+   "lp_cr": 472.8
   },
   "Kling 4.0|1080p": {
    "od": 0.282,
@@ -85,7 +86,8 @@
    "od": 0.2952,
    "hf_cr": 7.75,
    "mg_cr": 330,
-   "fal": 0.246
+   "fal": 0.246,
+   "lp_cr": 197
   }
  },
  "image_each": {

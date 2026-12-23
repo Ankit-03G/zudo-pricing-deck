@@ -4,7 +4,7 @@ NO=len(sys.argv)>1 and sys.argv[1]=="no-or"  # second version, without OpenRoute
 MAIN,PROOF,PRE=("compare.html","compare-proof.html","n_") if NO else ("index.html","proof.html","")
 R=pathlib.Path(__file__).parent; P=json.loads((R/'src/prices.json').read_text())
 INR=P['inr']; HF=129/3000; MG=7350/112500/INR; LP=8999/45000/INR; FEE=1.055
-C=['od','hf','mg','lp','fal']+([] if NO else ['or']); NA={'mg':'no price shown','lp':'–','or':'not listed'}
+C=['od','hf','mg','lp','fal']+([] if NO else ['or']); NA={'mg':'no price shown','lp':'not offered','or':'not listed'}
 def cost(v):
     g=lambda k:(v[k] if k in v else (v[k+'_tok'][0]*v[k+'_tok'][1]/1000 if k+'_tok' in v else None))
     return {'od':v['od'],'hf':v['hf_cr']*HF,
@@ -55,7 +55,7 @@ def cell(o,v,x):
 G=[('Seedance 2.6 Flash',V['Seedance 2.6 Flash|720p']),('Seedance 2.6',V['Seedance 2.6|720p']),('Seedance 2.5',V['Seedance 2.5|720p']),('Omni Flash 1.2',omni),('Seedance 2.0 Mini',mini),('Kling 4.0',V['Kling 4.0|1080p']),('Kling 4.5 Preview',V['Kling 4.5 Preview|1080p']),('Seedream 5.0 Pro',I['Seedream 5.0 Pro|2K']),('Nano Banana 3',I['Nano Banana 3|2K'])]
 W['grid']=f"""<section>{hd('All five platforms' if NO else 'All six platforms','Good on <em>Seedance and Omni</em>','OpenDirector against each platform, on monthly plans.')}<div class="body"><table class="grid"><tr><th></th><th>Higgsfield</th><th>Magnific</th><th>Lemonpeel</th><th>fal</th>{"" if NO else "<th>OpenRouter</th>"}</tr>
 {''.join(f'<tr><td>{m}</td>'+''.join(cell(c['od'],c[x],x) for x in C[1:])+'</tr>' for m,c in G)}
-</table><p class="fine">{SALE}{"" if NO else f"“About the same” = within {T}%. "}– = no Lemonpeel price for this model yet; its other prices were read on 16 Dec. <a href="{PROOF}">See how we got each price</a>. Read {P['read']}.</p></div></section>"""
+</table><p class="fine">{SALE}{"" if NO else f"“About the same” = within {T}%. "}<a href="{PROOF}">See how we got each price</a>. Read {P['read']}.</p></div></section>"""
 A,B='Seedance 2.6 Flash|720p','Seedance 2.6|720p'; LESS=min(pct(A,'fal'),pct(B,'fal'))
 RB0=round(dr*60*112)
 W['s26']=f"""<section>{hd('Seedance 2.6 · newest',f'<em>{LESS}% less</em> than fal')}<div class="body two">
@@ -66,14 +66,14 @@ up10=(V[A]['od']+E['upscale_1080p_per_s'])*10; K='Kling 4.0|1080p'
 W['kling']=f"""<section>{hd('Kling','On Kling, <em>others cost less</em>')}<div class="body"><div class="two">
 {cols('Kling 4.0','One 10-second clip, 1080p',model(K))}
 {cols('Kling 4.5 Preview','One 10-second clip, 1080p',model('Kling 4.5 Preview|1080p'))}</div>
-<p class="fine">{SALE}On Kling 4.5 we are below Higgsfield, above Magnific and fal. {"" if NO else "OpenRouter does not list Kling. "}For a lower price with us, try Seedance 2.6 Flash: {d(up10)} for 10 seconds, upscaled to 1080p. Read {P['read']}, Lemonpeel on 16 Dec.</p></div></section>"""
+<p class="fine">{SALE}On Kling 4.5 we are below Higgsfield and Lemonpeel, above Magnific and fal. {"" if NO else "OpenRouter does not list Kling. "}For a lower price with us, try Seedance 2.6 Flash: {d(up10)} for 10 seconds, upscaled to 1080p. Read {P['read']}.</p></div></section>"""
 SD,NB='Seedream 5.0 Pro|2K','Nano Banana 3|2K'; g6=0.22; gh=2*HF
 rb=lambda x:round(x*112)
 mm=[('Seedance 2.6 Flash','480p, upscaled to 1080p',dr*60),('Omni Flash 1.2','720p',omni['od']*60),('Seedance 2.0 Mini','720p',mini['od']*60),('Seedance 2.6 Flash','720p',f26['od']*60),('Seedance 2.5','720p',V[B5]['od']*60),('Seedance 2.6','720p',V[B]['od']*60)]
 def wide(k,sub):
     return f'<div class="wide1">{cols(k,sub,model(MK[k]),H=345)}</div>'
 MK={'Omni Flash 1.2':'Gemini Omni Flash 1.2|720p','Seedance 2.0 Mini':'Seedance 2.0 Mini|720p'}
-NOTE=f'<p class="fine">{SALE}Magnific shows no price for this model. Read {P["read"]}, Lemonpeel on 16 Dec.</p>'
+NOTE=f'<p class="fine">{SALE}Magnific shows no price for this model. Read {P["read"]}.</p>'
 def least(k): assert model(MK[k])[0][1]==min(v for _,v,_ in model(MK[k]))
 least('Omni Flash 1.2'); least('Seedance 2.0 Mini')
 W['omni']=f"""<section>{hd('Omni Flash 1.2','For talking videos, <em>we cost the least</em>')}<div class="body">{wide('Omni Flash 1.2',one+', 720p')}{NOTE}</div></section>"""
@@ -103,11 +103,11 @@ W['sources']=f'''<section>{hd('Backup','Where the <em>prices come from</em>')}<d
 <tr><td>OpenDirector</td><td>Credits on the Generate button in the app. 1 credit = $1 before tax. In India, ₹112 with GST. <a href="https://opendirector.co/pricing">opendirector.co/pricing</a></td></tr>
 <tr><td>Higgsfield</td><td>Regular credits on its Generate button (the crossed-out number when it shows two) × $129 ÷ 3,000 credits. That is Ultra, monthly, at the price it renews at. <a href="https://higgsfield.ai/pricing">higgsfield.ai/pricing</a></td></tr>
 <tr><td>Magnific</td><td>Credits on its price page × ₹7,350 ÷ 112,500 credits (Pro, monthly, before tax). Its Generate screen hides the credits unless you have a paid plan. <a href="https://www.magnific.com/pricing">magnific.com/pricing</a></td></tr>
-<tr><td>Lemonpeel</td><td>Credits on its Generate button, read on 16 Dec, × ₹8,999 ÷ 45,000 credits (Director, monthly, before tax). Its Enterprise rate is about half of that. <a href="https://www.lemonpeel.ai/pricing">lemonpeel.ai/pricing</a></td></tr>
+<tr><td>Lemonpeel</td><td>Credits on its Generate button × ₹8,999 ÷ 45,000 credits (Director, monthly, before tax). Its Enterprise rate is about half of that. <a href="https://www.lemonpeel.ai/pricing">lemonpeel.ai/pricing</a></td></tr>
 <tr><td>fal</td><td>Price on each model’s page. Seedance is billed by tokens: width × height × 24 ÷ 1,024 for each second. <a href="https://fal.ai/models">fal.ai/models</a></td></tr>
-{ORSRC}</table><p class="fine">All read on {P['read']}, except Lemonpeel’s credits (16 Dec). Every dollar price is before tax. Magnific and Lemonpeel are converted at $1 = ₹{INR}. Clips made from text or pictures, with sound where the model makes it. Using a video as a reference is priced differently on every platform. These prices change often, so check again before you budget. <a href="{MAIN}">Back to the deck</a>.</p></div></section>'''
+{ORSRC}</table><p class="fine">All read on {P['read']}, except Lemonpeel’s pictures (16 Dec). Every dollar price is before tax. Magnific and Lemonpeel are converted at $1 = ₹{INR}. Clips made from text or pictures, with sound where the model makes it. Using a video as a reference is priced differently on every platform. These prices change often, so check again before you budget. <a href="{MAIN}">Back to the deck</a>.</p></div></section>'''
 W['all']=f"""<section>{hd('Full table','Every price, <em>side by side</em>')}<div class="body"><div class="allp">{table("10-second clip, or one picture",[row(k,V[k],10) for k in V]+[row(k,I[k],1,3) for k in (SD,NB)],10,rp=3)}</div>
-<p class="fine">{KEY}Read {P['read']}, Lemonpeel on 16 Dec. – = no Lemonpeel price for this model yet.</p></div></section>"""
+<p class="fine">{KEY}Read {P['read']}, Lemonpeel’s pictures on 16 Dec.</p></div></section>"""
 # proof: a real capture from each platform, and the sum
 nm=lambda x:f'{x:,.0f}' if x==int(x) else f'{x:g}'
 def card(name,img,sm,res,cls='',no='No price shown'):
@@ -119,7 +119,7 @@ def proof(s,key,title,res):
     o=card(N['od'],'d_'+s,f"{c['od']*10:.2f} credits × $1",d(c['od']*10),'me')
     o+=card(N['hf'],'h_'+s,f"{nm(h)} credits × $129 ÷ 3,000",d(c['hf']*10))
     o+=card(N['mg'],'m_'+s,f"{nm(v['mg_cr']*10)} credits for 10 s × ₹7,350 ÷ 112,500 = ₹{v['mg_cr']*10*7350/112500:,.0f}",d(c['mg']*10)) if 'mg_cr' in v else card(N['mg'],'','It shows no price for this model at this size.','–')
-    o+=card(N['lp'],'',f"{nm(round(v['lp_cr']*10))} credits × ₹8,999 ÷ 45,000 = ₹{v['lp_cr']*10*8999/45000:,.0f}",d(c['lp']*10),no=f"“Generate ({nm(round(v['lp_cr']*10))} credits)”, read in its app on 16 Dec" if s!='25' else 'Generate button read in its app on 16 Dec: 2,365 credits for 5 seconds') if 'lp_cr' in v else card(N['lp'],'','We have not read its price for this model yet.','–',no='–')
+    o+=card(N['lp'],'l_'+s,f"{nm(round(v['lp_cr']*10))} credits × ₹8,999 ÷ 45,000 = ₹{v['lp_cr']*10*8999/45000:,.0f}",d(c['lp']*10)) if 'lp_cr' in v else card(N['lp'],'','It is not in its list of models.','–',no='Not offered')
     o+=card(N['fal'],'f_'+s,f"${v['fal_tok'][0]} × 216 (10 s of 720p is 216,000 tokens)" if 'fal_tok' in v else f"${v['fal']} × 10 seconds",d(c['fal']*10))
     if NO: return f"""<section>{hd('Proof · 10-second clip, '+res,title)}<div class="body"><div class="pg">{o}</div></div></section>"""
     if 'or_tok' in v: q=f"${round(v['or_tok'][0]*21.6,5)} × 10 seconds + 5.5% card fee"
