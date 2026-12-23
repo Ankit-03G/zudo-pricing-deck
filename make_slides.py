@@ -136,7 +136,7 @@ W['p_img']=f"""<section>{hd('Proof · one 2K picture','Seedream and <em>Nano Ban
 {card('OpenDirector · Seedream','d_sd','0.1 credits × $1','10.0¢','me')}{card('Higgsfield · Seedream','h_sd','3 credits × $129 ÷ 3,000',f"{s['hf']*100:.1f}¢")}{"" if NO else card('OpenRouter · Seedream','o_sd','$0.090 + 5.5% card fee',f"{s['or']*100:.1f}¢")}
 {card('fal · Seedream','f_sd','$0.135 for a 2048 × 2048 picture','13.5¢')}{card('Higgsfield · Nano Banana 3','h_nb','1.75 credits × $129 ÷ 3,000',f"{n['hf']*100:.1f}¢")}{card('Lemonpeel · Nano Banana 3','l_nb','51 credits × ₹8,999 ÷ 45,000 = ₹10.2',f"{n['lp']*100:.1f}¢")}
 </div></div></section>"""
-order=['cover','grid','s26','omni','mini','kling','rates','all','p_plans']
+order=['cover','grid','s26','omni','kling','rates','all','p_plans']
 proofs=['p_26f','p_26','p_25f','p_25','p_omni','p_mini','p_k4','p_k45','p_img','sources']
 for f in (R/'src/slides').glob('*.html'):
     if f.stem.startswith('n_')==NO and f.stem[len(PRE):] not in order+proofs: f.unlink()
