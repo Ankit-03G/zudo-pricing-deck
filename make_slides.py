@@ -52,11 +52,11 @@ def cell(o,v):
     if not v: return '<td class="g0">not listed</td>'
     p=(v/o-1)*100
     if abs(p)<=T: return '<td class="g1"><b>=</b>About the same</td>'
-    return '<td class="g2"><b>▲</b>Costs more</td>' if p>0 else '<td class="g3"><b>▼</b>Costs less</td>'
+    return '<td class="g2"><b>✓</b>We’re cheaper</td>' if p>0 else '<td class="g3"><b>▲</b>We’re costlier</td>'
 G=[('Seedance 2.6 Flash',V['Seedance 2.6 Flash|720p']),('Seedance 2.6',V['Seedance 2.6|720p']),('Seedance 2.5',V['Seedance 2.5|720p']),('Omni Flash 1.2',omni),('Seedance 2.0 Mini',mini),('Kling 4.0',V['Kling 4.0|1080p']),('GPT Image 2.6',I['GPT Image 2.6|2K, high']),('Nano Banana 3',I['Nano Banana 3|2K'])]
-W['grid']=f"""<section>{hd('All five platforms','Good on <em>Seedance and Omni</em>','What the others charge, compared with OpenDirector.')}<div class="body"><table class="grid"><tr><th></th><th>Higgsfield</th><th>Magnific</th><th>fal</th><th>OpenRouter</th></tr>
+W['grid']=f"""<section>{hd('All five platforms','Good on <em>Seedance and Omni</em>','OpenDirector against each platform, on monthly plans.')}<div class="body"><table class="grid"><tr><th></th><th>Higgsfield</th><th>Magnific</th><th>fal</th><th>OpenRouter</th></tr>
 {''.join(f'<tr><td>{m}</td>'+''.join(cell(c['od'],c[x]) for x in C[1:])+'</tr>' for m,c in G)}
-</table><p class="fine">Regular prices, monthly plans. “About the same” = within {T}%. Higgsfield has Seedance 2.6 Flash at half price until 3 January 2027, which is below ours. Read {P['read']}.</p></div></section>"""
+</table><p class="fine">Regular prices on monthly plans, not yearly. “About the same” = within {T}%. Higgsfield is below us on its yearly plans in the sale until 25 December, and on Seedance 2.6 Flash at half price until 3 January 2027. Read {P['read']}.</p></div></section>"""
 A,B='Seedance 2.6 Flash|720p','Seedance 2.6|720p'; LESS=min(pct(A,'fal'),pct(B,'fal'))
 RB0=round(dr*60*112)
 W['s26']=f"""<section>{hd('Seedance 2.6 · newest',f'<em>{LESS}% less</em> than fal')}<div class="body two">
@@ -86,9 +86,11 @@ W['even']=f"""<section>{hd('Seedance 2.0 Mini · against the Higgsfield Ultra pl
 <text class="zn" x="{X(be/2):.0f}" y="{Y(240)+44}" text-anchor="middle">We cost less here</text><text class="zn dim" x="{(X(be)+X(50))/2:.0f}" y="{Y(240)+44}" text-anchor="middle">Their plan costs less here</text></svg>
 <p class="fine">720p, no retakes. Higgsfield Ultra is $129 a month for 3,000 credits, which make 50 minutes of this model. Read {P['read']}.</p></div></section>"""
 up10=(V[A]['od']+E['upscale_1080p_per_s'])*10; K='Kling 4.0|1080p'
-W['kling']=f"""<section>{hd('Kling 4.0','Before Kling, <em>try Seedance</em>')}<div class="body">
-{bars('The cost of one 10-second clip in 1080p','',[('Seedance 2.6 Flash, with us',up10,True,'')]+[('Kling · '+a,v,False,'') for a,v,_,_ in sorted(model(K),key=lambda t:t[1])],w=960).replace('class="ch"','class="ch wide"')}
-<p class="fine">Kling is cheaper on the other platforms than on OpenDirector. Seedance here is made at 720p, then upscaled to 1080p. They are different models, so test both on your shot. Higgsfield also has Kling 4.5 on sale at {d(V['Kling 4.5 Preview|1080p']['hf_sale']*10)} until 3 January 2027. Read {P['read']}.</p></div></section>"""
+k5=V['Kling 4.5 Preview|1080p']; K45=[(a,k5['hf_sale']*10,m,'in sale') if a=='Higgsfield' else (a,v,m,x) for a,v,m,x in model('Kling 4.5 Preview|1080p')]
+W['kling']=f"""<section>{hd('Kling','On Kling, <em>we are costlier</em>')}<div class="body"><div class="two">
+{bars('Kling 4.0','One 10-second clip, 1080p',model(K),w=430)}
+{bars('Kling 4.5 Preview','One 10-second clip, 1080p',K45,w=430)}</div>
+<p class="fine">Monthly plans. Higgsfield’s Kling 4.5 sale ends 3 January 2027; its regular price is {d(k5['hf']*10)}, above ours. OpenRouter does not list Kling. For a lower price with us, try Seedance 2.6 Flash: {d(up10)} for 10 seconds, upscaled to 1080p. Read {P['read']}.</p></div></section>"""
 GI,SD='GPT Image 2.6|2K, high','Seedream 5.0 Pro|2K'
 W['images']=f"""<section>{hd('Pictures','About <em>10 cents</em> or less')}<div class="body two">
 {bars('GPT Image 2.6','One picture, 2K, high quality',model(GI,1),3,w=400)}{bars('Seedream 5.0 Pro','One picture, 2K',model(SD,1),3,w=400)}
