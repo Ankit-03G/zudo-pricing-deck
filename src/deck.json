@@ -1,0 +1,42 @@
+{
+ "title": "OpenDirector for Zudo \u00b7 AI video prices",
+ "meta": "OpenDirector \u00b7 Prices for Zudo \u00b7 23 Dec 2026",
+ "order": [
+  "cover",
+  "formats",
+  "vo",
+  "minute",
+  "newest",
+  "others",
+  "images",
+  "plans",
+  "sources",
+  "start"
+ ],
+ "sections": [
+  {
+   "name": "Intro",
+   "start": "cover"
+  },
+  {
+   "name": "Your formats",
+   "start": "formats"
+  },
+  {
+   "name": "Price comparison",
+   "start": "newest"
+  },
+  {
+   "name": "Plans",
+   "start": "plans"
+  },
+  {
+   "name": "Sources",
+   "start": "sources"
+  },
+  {
+   "name": "Next step",
+   "start": "start"
+  }
+ ]
+}

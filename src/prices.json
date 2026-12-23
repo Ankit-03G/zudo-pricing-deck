@@ -1,0 +1,28 @@
+{
+ "read": "23 Dec 2026", "inr": 92.82,
+ "basis": {
+  "higgsfield_per_credit_usd": "129/3000  (Ultra, monthly billing, regular price after the first-month offer)",
+  "magnific_per_credit_inr": "7350/125000 (Pro, monthly billing, India price before tax)",
+  "openrouter_fee": 0.055,
+  "seedance_tokens_per_second": "width*height*24/1024: 720p 21600, 1080p 48600"
+ },
+ "video_per_second": {
+  "Seedance 2.6 Flash|720p": {"od":0.1122,"hf_cr":3.0,"hf_sale_cr":1.5,"mg_cr":180,"fal_tok":[0.0094,21600],"or_tok":[0.0047,21600]},
+  "Seedance 2.6 Flash|1080p":{"od":0.2244,"hf_cr":6.0,"hf_sale_cr":3.0,"fal_tok":[0.0084,48600],"or_tok":[0.0042,48600]},
+  "Seedance 2.6|720p": {"od":0.2783,"hf_cr":7.0,"mg_cr":460,"fal_tok":[0.0234,21600],"or_tok":[0.0117,21600]},
+  "Seedance 2.6|1080p":{"od":0.6842,"hf_cr":16.0,"mg_cr":1120,"fal_tok":[0.0256,48600],"or_tok":[0.0128,48600]},
+  "Gemini Omni Flash 1.2|720p": {"od":0.07065,"hf_cr":2.25,"fal":0.0819,"or":0.069504},
+  "Gemini Omni Flash 1.2|1080p":{"od":0.1059,"hf_cr":3.25,"fal":0.1229,"or":0.104256},
+  "Seedance 2.0 Mini|720p":{"od":0.0756,"hf_cr":1.0,"fal":0.1547,"or_tok":[0.0035,21600]},
+  "Seedance 2.5 Flash|720p":{"od":0.1663,"hf_cr":5.0,"fal":0.3024,"or_tok":[0.007,21600]},
+  "Seedance 2.5|720p":{"od":0.2541,"hf_cr":7.0,"fal":0.473,"or_tok":[0.0107,21600]},
+  "Kling 4.0|1080p":{"od":0.282,"hf_cr":3.75,"mg_cr":280,"fal":0.235},
+  "Kling 4.5 Preview|1080p":{"od":0.2952,"hf_cr":7.8125,"hf_sale_cr":2.5,"mg_cr":330,"fal":0.246}
+ },
+ "image_each": {
+  "GPT Image 2.6|2K, high":{"od":0.08,"hf_cr":2.0,"fal":0.08,"or":0.08},
+  "Nano Banana 3|2K":{"od":0.0704,"hf_cr":0.75,"mg_cr":65,"fal":0.0593,"or":0.0504},
+  "Seedream 5.0 Pro|2K":{"od":0.10,"hf_cr":2.5,"mg_cr":175,"fal":0.135,"or":0.09}
+ },
+ "od_extra": {"seedance_2_6_flash_480p":0.0554,"upscale_1080p_per_s":0.0138}
+}

@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>OpenDirector for Zudo · AI video prices</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&family=JetBrains+Mono:wght@500&display=swap">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;background:#000;overflow:hidden}
+#stage{position:absolute;left:50%;top:50%;width:1920px;height:1080px;transform-origin:center center}
+#stage>section{position:absolute;inset:0;width:1920px;height:1080px;overflow:hidden;opacity:0;visibility:hidden;transition:opacity .4s ease,visibility 0s linear .4s}
+#stage>section.on{opacity:1;visibility:visible;transition:opacity .4s ease}
+#stage>section:not(.on) *{animation:none!important}
+:root{--ink:#070708;--panel:#111114;--panel2:#17171b;--line:#26262e;--text:#f6f6f8;--mute:#9d9daa;--pink:#ff3d8b;--violet:#9b7bf2;--paper:#f4f3f1}
+#stage>section{background:var(--ink);color:var(--text);isolation:isolate;font-family:'DM Sans',system-ui,sans-serif}
+#stage>section::after{content:"";position:absolute;inset:0;pointer-events:none;z-index:20;background:radial-gradient(ellipse at center,transparent 55%,rgba(0,0,0,.45) 100%)}
+.gridov{position:absolute;inset:0;z-index:-1;pointer-events:none;background-image:linear-gradient(rgba(255,255,255,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.045) 1px,transparent 1px);background-size:64px 64px;background-position:-1px -1px}
+.glow{position:absolute;z-index:-1;border-radius:50%;filter:blur(120px);pointer-events:none}
+.grain{position:absolute;inset:-50%;z-index:21;pointer-events:none;opacity:.05;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");animation:grain 1s steps(6) infinite}
+@keyframes grain{0%{transform:translate(0,0)}20%{transform:translate(-3%,2%)}40%{transform:translate(2%,-3%)}60%{transform:translate(-2%,-1%)}80%{transform:translate(3%,3%)}100%{transform:translate(0,0)}}
+.mono{font-family:'JetBrains Mono',ui-monospace,Menlo,monospace;text-transform:uppercase;letter-spacing:.14em}
+.top{position:absolute;left:96px;right:96px;top:52px;display:flex;align-items:center;justify-content:space-between;z-index:30}
+.lock{display:flex;align-items:center;gap:22px}.lock img{height:38px;width:auto;display:block}.lock .vama{height:46px}.lock .x{font-family:'JetBrains Mono',monospace;font-size:22px;color:var(--mute)}
+.top .meta{font-size:18px;color:var(--mute)}
+.foot{position:absolute;left:96px;right:96px;bottom:44px;display:flex;align-items:center;gap:28px;z-index:30}
+.foot .num{font-size:18px;color:var(--mute);white-space:nowrap}.foot .num b{color:var(--text);font-weight:500}
+.foot .bar{flex:1;height:3px;background:rgba(255,255,255,.12);border-radius:2px;overflow:hidden}.foot .bar i{display:block;height:100%;background:var(--pink)}
+.foot .sect{font-size:18px;color:var(--pink);white-space:nowrap}
+/* type */
+.kick{font-family:'JetBrains Mono',monospace;text-transform:uppercase;letter-spacing:.14em;font-size:22px;color:var(--pink);display:block;margin-bottom:18px}
+h1,h2{font-family:'Anton','Impact','Arial Narrow',sans-serif;font-weight:400;text-transform:uppercase;letter-spacing:.005em;line-height:.9;margin:0}
+h2{font-size:92px}
+h3{font-family:'DM Sans',sans-serif;font-weight:700;margin:0}
+p{margin:0}
+em{font-style:normal;color:var(--pink)}
+.hd{position:absolute;left:96px;right:96px;top:150px;display:flex;align-items:flex-end;justify-content:space-between;gap:48px;z-index:5}
+.hd .side{font-size:26px;line-height:1.4;color:var(--mute);max-width:560px;text-align:right}
+.body{position:absolute;left:96px;right:96px;top:330px;bottom:120px;z-index:5}
+
+/* zudo pricing */
+h2{font-size:84px;line-height:.98}
+.body{top:330px;bottom:112px}
+.hd .side{font-size:27px;max-width:620px}
+.hd .side b{color:var(--text)}
+.fine{position:absolute;left:0;right:0;bottom:0;font-size:20px;line-height:1.42;color:#a3a3b0}
+.fine b{color:#d9d9e2;font-weight:700}
+.s-cover .copy{position:absolute;left:96px;top:210px;width:1020px;z-index:5}
+.s-cover .lockup{display:flex;align-items:center;gap:30px;margin-bottom:60px}
+.s-cover .od{height:58px}.s-cover .zu{height:78px;border-radius:18px}.s-cover .x{font:500 32px 'JetBrains Mono',monospace;color:var(--mute)}
+.s-cover .zn{font-size:46px;font-weight:700}
+.s-cover h1{font-size:138px;line-height:.98}
+.s-cover .sub{font-size:33px;line-height:1.4;color:#e6e6ec;margin-top:42px;max-width:900px}
+.ph{position:absolute;border-radius:26px;overflow:hidden;border:2px solid rgba(255,255,255,.14);box-shadow:0 40px 80px rgba(0,0,0,.6)}
+.ph img{width:100%;height:100%;object-fit:cover;display:block}
+/* format cards */
+.fc{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;height:565px}
+.fc>div{background:var(--panel);border:1.5px solid var(--line);border-radius:24px;overflow:hidden;display:flex;flex-direction:column}
+.fc .main{border:2.5px solid var(--pink)}
+.fc .im{height:196px;position:relative}.fc .im img{width:100%;height:100%;object-fit:cover;object-position:50% 28%;display:block}
+.fc .im span{position:absolute;left:18px;top:16px;background:var(--pink);color:#070708;font-weight:700;font-size:20px;border-radius:99px;padding:6px 16px}
+.fc .t{padding:24px 28px;display:flex;flex-direction:column;flex:1}
+.fc h3{font-size:31px;line-height:1.18;min-height:74px}
+.fc .m{font-size:27px;font-weight:700;color:var(--pink);margin-top:14px;line-height:1.25}
+.fc .r{font-size:22px;color:#c4c4cf;margin-top:6px;line-height:1.35}
+.fc .p{margin-top:auto;font-family:'Anton',Impact,sans-serif;font-size:72px;line-height:1.05}
+.fc .p small{display:block;font:500 21px 'DM Sans',sans-serif;color:var(--mute);margin-top:6px}
+/* tables */
+table{border-collapse:separate;border-spacing:0;width:100%;font-size:29px}
+th{font-size:23px;font-weight:700;text-align:right;color:#c9c9d3;padding:12px 26px 16px;border-bottom:2px solid var(--line);vertical-align:bottom;line-height:1.25}
+th small{display:block;font-weight:400;font-size:19px;color:var(--mute)}
+th:first-child,td:first-child{text-align:left;padding-left:6px}
+td{padding:var(--rp,17px) 26px;text-align:right;border-bottom:1.5px solid var(--line);color:#d2d2db;font-variant-numeric:tabular-nums;vertical-align:middle}
+td b{color:var(--text);font-weight:700}
+td:first-child small{color:var(--mute);font-size:23px;margin-left:12px}
+td .n{display:block;font-size:18px;color:var(--mute);line-height:1.2;margin-top:2px}
+td.na{color:#7d7d89;font-size:22px}
+.o{background:rgba(255,61,139,.10);color:var(--text)!important;font-weight:700}
+th.o{border-radius:16px 16px 0 0;color:var(--pink)!important}
+td.o{font-size:33px}
+.lo{color:#4fe3a1!important;font-weight:700}
+.key{display:inline-block;width:15px;height:15px;border-radius:4px;background:#4fe3a1;margin-right:9px;vertical-align:-1px}
+/* voiceover */
+.vo{display:grid;grid-template-columns:330px 1fr;gap:44px;height:590px}
+.vo .pic{border-radius:24px;overflow:hidden;border:2px solid rgba(255,255,255,.14)}.vo .pic img{width:100%;height:100%;object-fit:cover;display:block}
+.op{display:grid;grid-template-columns:1fr 210px;align-items:center;gap:30px;padding:23px 32px;background:var(--panel);border:1.5px solid var(--line);border-radius:20px;margin-bottom:18px}
+.op.pk{border:2.5px solid var(--pink)}
+.op h3{font-size:32px}.op h3 i{font-style:normal;color:var(--pink)}
+.op p{font-size:24px;line-height:1.4;color:#c4c4cf;margin-top:6px}
+.op .v{font-family:'Anton',Impact,sans-serif;font-size:66px;text-align:right;line-height:1}
+.op .v small{display:block;font:500 19px 'DM Sans',sans-serif;color:var(--mute);margin-top:8px}
+/* bars */
+.bg{display:grid;grid-template-columns:1fr 1fr;gap:26px 60px}
+.bg h3{font-size:29px;margin-bottom:12px}.bg h3 small{font-size:21px;font-weight:400;color:var(--mute);margin-left:10px}
+.b{display:grid;grid-template-columns:150px 1fr;align-items:center;gap:16px;height:41px;font-size:22px;color:#c4c4cf}
+.b div{display:flex;align-items:center;gap:13px}.b i{display:block;height:27px;border-radius:0 6px 6px 0;background:#4a4a57}
+.b.od{color:var(--text);font-weight:700}.b.od i{background:var(--pink)}
+.b em{color:var(--text);font-weight:700;white-space:nowrap}.b.na em{color:#8b8b97;font-weight:400}
+/* start */
+.st{display:grid;grid-template-columns:repeat(3,1fr);gap:26px}
+.st>div{background:var(--panel);border:1.5px solid var(--line);border-radius:24px;padding:38px 40px;min-height:330px}
+.st .no{font-family:'Anton',Impact,sans-serif;font-size:64px;color:var(--pink);line-height:1}
+.st h3{font-size:35px;margin:22px 0 12px}.st p{font-size:26px;line-height:1.45;color:#c4c4cf}
+.link{display:inline-block;margin-top:44px;background:var(--pink);color:#070708;font-weight:700;font-size:32px;border-radius:99px;padding:18px 42px;text-decoration:none}
+.src{font-size:25px;line-height:1.5}.src td{text-align:left;padding:15px 26px 15px 6px;font-size:25px}.src td:first-child{font-weight:700;color:var(--text);width:250px;vertical-align:top}
+.src a{color:var(--pink);text-decoration:none}
+.fc .im img.talking{object-position:50% 48%}.fc .im img.vo{object-position:50% 40%}.fc .im img.animated{object-position:50% 24%}
+
+#lb{position:fixed;inset:0;z-index:200;background:rgba(0,0,0,.92);display:none;align-items:center;justify-content:center;flex-direction:column;gap:12px}
+#lb.on{display:flex}#lb video{max-width:92vw;max-height:86vh;border-radius:12px;background:#000}
+#lb .x{font:12px 'JetBrains Mono',monospace;color:#888;letter-spacing:.08em}
+.hint{position:fixed;right:14px;bottom:10px;font:12px 'JetBrains Mono',monospace;color:#555;z-index:99;letter-spacing:.06em}
+</style></head><body>
+<div id="stage">
+<section data-i="0" class="s-cover"><div class="gridov"></div><div class="top"><div class="lock"><img src="assets/logos/od-white.png" alt="OpenDirector"></div><span class="mono meta">OpenDirector · Prices for Zudo · 23 Dec 2026</span></div><div class="glow" style="left:1100px;top:100px;width:760px;height:760px;background:rgba(255,61,139,.22)"></div>
+<div class="copy"><div class="lockup"><img class="od" src="assets/logos/od-white.png" alt="OpenDirector"><span class="x">for</span><img class="zu" src="assets/logos/zudo.png" alt=""><span class="zn">Zudo</span></div>
+<h1>What your<br>AI videos<br><em>will cost.</em></h1><p class="sub">OpenDirector next to Higgsfield, Magnific, fal and OpenRouter. Same models, same clip length.</p></div>
+<div class="ph" style="left:1180px;top:270px;width:290px;height:516px;transform:rotate(-5deg)"><img src="assets/img/animated.jpg" alt="Animated video frame"></div>
+<div class="ph" style="left:1420px;top:200px;width:330px;height:587px;transform:rotate(4deg)"><img src="assets/img/talking.jpg" alt="Talking video frame"></div><div class="foot"><span class="mono num"><b>01</b> / 10</span><div class="bar"><i style="width:10.0%"></i></div><span class="mono sect">Intro</span></div><div class="grain"></div></section>
+<section><div class="gridov"></div><div class="top"><div class="lock"><img src="assets/logos/od-white.png" alt="OpenDirector"></div><span class="mono meta">OpenDirector · Prices for Zudo · 23 Dec 2026</span></div><div class="hd"><div><span class="kick">The short answer</span><h2>Which model for <em>each format</em></h2></div></div><div class="body"><div class="fc">
+<div class="main"><div class="im"><img class="vo" src="assets/img/vo.jpg" alt=""><span>Most of your videos</span></div><div class="t"><h3>Voiceover with B-rolls</h3><p class="m">Seedance 2.0 Mini</p><p class="r">720p</p><p class="p">$4.54<small>a minute · ₹508 with GST</small></p></div></div>
+<div class=""><div class="im"><img class="talking" src="assets/img/talking.jpg" alt=""></div><div class="t"><h3>Talking head, UGC, podcast, newsroom</h3><p class="m">Gemini Omni Flash 1.2</p><p class="r">720p, speaks the lines itself</p><p class="p">$4.24<small>a minute · ₹475 with GST</small></p></div></div>
+<div class=""><div class="im"><img class="animated" src="assets/img/animated.jpg" alt=""></div><div class="t"><h3>Animated</h3><p class="m">Gemini Omni Flash 1.2</p><p class="r">720p, from a picture of the scene</p><p class="p">$4.24<small>a minute · ₹475 with GST</small></p></div></div>
+<div class=""><div class="im"><img class="drama" src="assets/img/drama.jpg" alt=""></div><div class="t"><h3>Drama and action</h3><p class="m">Seedance 2.6 Flash</p><p class="r">Made at 480p, upscaled to 1080p</p><p class="p">$4.15<small>a minute · ₹465 with GST</small></p></div></div>
+</div><p class="fine">OpenDirector prices, 23 Dec 2026. 1 credit = $1 before tax, ₹112 with GST. Clips only: images, voiceover, music and retakes are extra. Upscaling the 720p formats to 1080p adds about $0.83 a minute.</p></div><div class="foot"><span class="mono num"><b>02</b> / 10</span><div class="bar"><i style="width:20.0%"></i></div><span class="mono sect">Your formats</span></div><div class="grain"></div></section>
+<section><div class="gridov"></div><div class="top"><div class="lock"><img src="assets/logos/od-white.png" alt="OpenDirector"></div><span class="mono meta">OpenDirector · Prices for Zudo · 23 Dec 2026</span></div><div class="hd"><div><span class="kick">Voiceover with B-rolls</span><h2>Your main format, <em>at three prices</em></h2></div></div><div class="body"><div class="vo"><div class="pic"><img src="assets/img/vo.jpg" alt="Voiceover video frame"></div><div>
+<div class="op pk"><div><h3>Clips and still images <i>· lowest cost</i></h3><p>40 seconds of Seedance 2.0 Mini clips at 720p. The other 20 seconds are 5 still images with a slow zoom or pan added in the edit.</p></div><div class="v">$3.38<small>₹378 with GST</small></div></div>
+<div class="op"><div><h3>All clips, Seedance 2.0 Mini <i>· our usual pick</i></h3><p>Every shot moves. 720p, 4 to 15 seconds a clip, and it keeps the same person or product from your reference pictures.</p></div><div class="v">$4.54<small>₹508 with GST</small></div></div>
+<div class="op"><div><h3>All clips, Seedance 2.6 Flash <i>· newest</i></h3><p>The latest Flash model at 720p. Use it for the shots where Mini is not good enough.</p></div><div class="v">$6.73<small>₹754 with GST</small></div></div>
+</div></div><p class="fine">For 1 minute of finished video with no retakes. Dollar prices are before tax. Voiceover and music are extra. Upscaling to 1080p adds about $0.83 a minute.</p></div><div class="foot"><span class="mono num"><b>03</b> / 10</span><div class="bar"><i style="width:30.0%"></i></div><span class="mono sect">Your formats</span></div><div class="grain"></div></section>
+<section><div class="gridov"></div><div class="top"><div class="lock"><img src="assets/logos/od-white.png" alt="OpenDirector"></div><span class="mono meta">OpenDirector · Prices for Zudo · 23 Dec 2026</span></div><div class="hd"><div><span class="kick">Format by format</span><h2>What <em>1 minute</em> costs on each</h2></div></div><div class="body"><div class="bg">
+<div><h3>Voiceover with B-rolls<small>Seedance 2.0 Mini, 720p</small></h3><div class="b od "><span>OpenDirector</span><div><i style="width:172px"></i><em>$4.54</em></div></div><div class="b  "><span>Higgsfield</span><div><i style="width:98px"></i><em>$2.58</em></div></div><div class="b  na"><span>Magnific</span><div><em>not listed</em></div></div><div class="b  "><span>fal</span><div><i style="width:352px"></i><em>$9.28</em></div></div><div class="b  "><span>OpenRouter</span><div><i style="width:181px"></i><em>$4.79</em></div></div></div>
+<div><h3>Talking head, UGC, podcast<small>Omni Flash 1.2, 720p</small></h3><div class="b od "><span>OpenDirector</span><div><i style="width:161px"></i><em>$4.24</em></div></div><div class="b  "><span>Higgsfield</span><div><i style="width:220px"></i><em>$5.80</em></div></div><div class="b  na"><span>Magnific</span><div><em>not listed</em></div></div><div class="b  "><span>fal</span><div><i style="width:186px"></i><em>$4.91</em></div></div><div class="b  "><span>OpenRouter</span><div><i style="width:167px"></i><em>$4.40</em></div></div></div>
+<div><h3>Animated<small>Omni Flash 1.2, 720p</small></h3><div class="b od "><span>OpenDirector</span><div><i style="width:161px"></i><em>$4.24</em></div></div><div class="b  "><span>Higgsfield</span><div><i style="width:220px"></i><em>$5.80</em></div></div><div class="b  na"><span>Magnific</span><div><em>not listed</em></div></div><div class="b  "><span>fal</span><div><i style="width:186px"></i><em>$4.91</em></div></div><div class="b  "><span>OpenRouter</span><div><i style="width:167px"></i><em>$4.40</em></div></div></div>
+<div><h3>Drama and action<small>Seedance 2.6 Flash</small></h3><div class="b od "><span>OpenDirector</span><div><i style="width:157px"></i><em>$4.15</em></div></div><div class="b  "><span>Higgsfield</span><div><i style="width:293px"></i><em>$7.74</em></div></div><div class="b  "><span>Magnific</span><div><i style="width:259px"></i><em>$6.84</em></div></div><div class="b  "><span>fal</span><div><i style="width:462px"></i><em>$12.18</em></div></div><div class="b  "><span>OpenRouter</span><div><i style="width:244px"></i><em>$6.43</em></div></div></div>
+</div><p class="fine">Drama: OpenDirector is 480p upscaled to 1080p. The other four don’t list 480p for this model, so theirs is 720p with no upscale. At 720p, OpenDirector is $6.73. Higgsfield is at its regular price; its sale price until 3 January 2027 is $3.87. Prices read 23 Dec 2026.</p></div><div class="foot"><span class="mono num"><b>04</b> / 10</span><div class="bar"><i style="width:40.0%"></i></div><span class="mono sect">Your formats</span></div><div class="grain"></div></section>
+<section><div class="gridov"></div><div class="top"><div class="lock"><img src="assets/logos/od-white.png" alt="OpenDirector"></div><span class="mono meta">OpenDirector · Prices for Zudo · 23 Dec 2026</span></div><div class="hd"><div><span class="kick">Video models · newest</span><h2>Price of one <em>10-second clip</em></h2></div><p class="side">Around 45% less than fal on Seedance. Lowest of all on Omni Flash 1.2.</p></div><div class="body">
+<table style="--rp:13px"><tr><th>Model</th><th class="o">OpenDirector<small>pay as you go</small></th><th>Higgsfield<small>Ultra, monthly</small></th><th>Magnific<small>Pro, monthly</small></th><th>fal<small>pay as you go</small></th><th>OpenRouter<small>with 5.5% card fee</small></th></tr><tr><td><b>Seedance 2.6 Flash</b><small>720p</small></td><td class="o">$1.12</td><td class="">$1.29<span class="n">$0.65 in sale</span></td><td class="">$1.14</td><td class="">$2.03</td><td class="lo">$1.07</td></tr><tr><td><b>Seedance 2.6 Flash</b><small>1080p</small></td><td class="o">$2.24</td><td class="">$2.58<span class="n">$1.29 in sale</span></td><td class="na">not listed</td><td class="">$4.08</td><td class="lo">$2.15</td></tr><tr><td><b>Seedance 2.6</b><small>720p</small></td><td class="o">$2.78</td><td class="">$3.01</td><td class="">$2.91</td><td class="">$5.05</td><td class="lo">$2.67</td></tr><tr><td><b>Seedance 2.6</b><small>1080p</small></td><td class="o">$6.84</td><td class="">$6.88</td><td class="">$7.10</td><td class="">$12.44</td><td class="lo">$6.56</td></tr><tr><td><b>Gemini Omni Flash 1.2</b><small>720p</small></td><td class="o lo">$0.71</td><td class="">$0.97</td><td class="na">not listed</td><td class="">$0.82</td><td class="">$0.73</td></tr><tr><td><b>Gemini Omni Flash 1.2</b><small>1080p</small></td><td class="o lo">$1.06</td><td class="">$1.40</td><td class="na">not listed</td><td class="">$1.23</td><td class="">$1.10</td></tr></table>
+<p class="fine"><span class="key"></span><b>Green = lowest regular price in the row.</b> Higgsfield’s Seedance 2.6 Flash is half price until 3 January 2027; the regular price is worked out from that offer. “Not listed” = no price on Magnific’s public price page. Prices read 23 Dec 2026.</p></div><div class="foot"><span class="mono num"><b>05</b> / 10</span><div class="bar"><i style="width:50.0%"></i></div><span class="mono sect">Price comparison</span></div><div class="grain"></div></section>
+<section><div class="gridov"></div><div class="top"><div class="lock"><img src="assets/logos/od-white.png" alt="OpenDirector"></div><span class="mono meta">OpenDirector · Prices for Zudo · 23 Dec 2026</span></div><div class="hd"><div><span class="kick">Video models · other Seedance and Kling</span><h2>Price of one <em>10-second clip</em></h2></div><p class="side">Kling costs less on other platforms. For most of your formats, Seedance 2.0 Mini or Omni does the job for less than any Kling price here.</p></div><div class="body">
+<table style="--rp:19px"><tr><th>Model</th><th class="o">OpenDirector<small>pay as you go</small></th><th>Higgsfield<small>Ultra, monthly</small></th><th>Magnific<small>Pro, monthly</small></th><th>fal<small>pay as you go</small></th><th>OpenRouter<small>with 5.5% card fee</small></th></tr><tr><td><b>Seedance 2.0 Mini</b><small>720p</small></td><td class="o">$0.76</td><td class="lo">$0.43</td><td class="na">not listed</td><td class="">$1.55</td><td class="">$0.80</td></tr><tr><td><b>Seedance 2.5 Flash</b><small>720p</small></td><td class="o">$1.66</td><td class="">$2.15</td><td class="na">not listed</td><td class="">$3.02</td><td class="lo">$1.60</td></tr><tr><td><b>Seedance 2.5</b><small>720p</small></td><td class="o">$2.54</td><td class="">$3.01</td><td class="na">not listed</td><td class="">$4.73</td><td class="lo">$2.44</td></tr><tr><td><b>Kling 4.0</b><small>1080p</small></td><td class="o">$2.82</td><td class="lo">$1.61</td><td class="">$1.77</td><td class="">$2.35</td><td class="na">not listed</td></tr><tr><td><b>Kling 4.5 Preview</b><small>1080p</small></td><td class="o">$2.95</td><td class="">$3.36<span class="n">$1.07 in sale</span></td><td class="lo">$2.09</td><td class="">$2.46</td><td class="na">not listed</td></tr></table>
+<p class="fine"><span class="key"></span><b>Green = lowest regular price in the row.</b> Kling 4.5 is 68% off on Higgsfield until 3 January 2027; the regular price is worked out from that offer. “Not listed” = no price on that platform’s public price list. Prices read 23 Dec 2026.</p></div><div class="foot"><span class="mono num"><b>06</b> / 10</span><div class="bar"><i style="width:60.0%"></i></div><span class="mono sect">Price comparison</span></div><div class="grain"></div></section>
+<section><div class="gridov"></div><div class="top"><div class="lock"><img src="assets/logos/od-white.png" alt="OpenDirector"></div><span class="mono meta">OpenDirector · Prices for Zudo · 23 Dec 2026</span></div><div class="hd"><div><span class="kick">Image models</span><h2>Price of <em>one image</em></h2></div><p class="side">A 1-minute video usually needs only a few images, so clips decide most of the bill.</p></div><div class="body">
+<table style="--rp:30px"><tr><th>Model</th><th class="o">OpenDirector<small>pay as you go</small></th><th>Higgsfield<small>Ultra, monthly</small></th><th>Magnific<small>Pro, monthly</small></th><th>fal<small>pay as you go</small></th><th>OpenRouter<small>with 5.5% card fee</small></th></tr><tr><td><b>GPT Image 2.6</b><small>2K, high</small></td><td class="o lo">$0.080</td><td class="">$0.086</td><td class="na">not listed</td><td class="lo">$0.080</td><td class="">$0.084</td></tr><tr><td><b>Nano Banana 3</b><small>2K</small></td><td class="o">$0.070</td><td class="lo">$0.032</td><td class="">$0.041</td><td class="">$0.059</td><td class="">$0.053</td></tr><tr><td><b>Seedream 5.0 Pro</b><small>2K</small></td><td class="o">$0.100</td><td class="">$0.107</td><td class="">$0.111</td><td class="">$0.135</td><td class="lo">$0.095</td></tr></table>
+<p class="fine"><span class="key"></span><b>Green = lowest regular price in the row.</b> GPT Image 2.6 is billed by usage, so its price is an estimate for one high-quality 2K image. OpenDirector’s Nano Banana 3 price includes a $0.02 fee per image. Reference images you attach add a little. Magnific lists GPT Image 2.6 at medium quality only. Prices read 23 Dec 2026.</p></div><div class="foot"><span class="mono num"><b>07</b> / 10</span><div class="bar"><i style="width:70.0%"></i></div><span class="mono sect">Price comparison</span></div><div class="grain"></div></section>
+<section><div class="gridov"></div><div class="top"><div class="lock"><img src="assets/logos/od-white.png" alt="OpenDirector"></div><span class="mono meta">OpenDirector · Prices for Zudo · 23 Dec 2026</span></div><div class="hd"><div><span class="kick">Plans and credits</span><h2>What you pay <em>before you start</em></h2></div></div><div class="body"><table style="--rp:26px;font-size:28px">
+<tr><th></th><th class="o">OpenDirector</th><th>Higgsfield<small>Ultra</small></th><th>Magnific<small>Pro</small></th><th>fal</th><th>OpenRouter</th></tr>
+<tr><td><b>Monthly fee</b></td><td class="o">None<span class="n">plans are optional</span></td><td>$129</td><td>₹7,350 + tax</td><td>None</td><td>None</td></tr>
+<tr><td><b>Unused credits</b></td><td class="o">Never expire<span class="n">one-time credits</span></td><td>Expire each month</td><td>Don’t roll over</td><td class="na">no plan</td><td class="na">no plan</td></tr>
+<tr><td><b>1 minute of Seedance 2.0 Mini</b></td><td class="o">$4.54</td><td>$2.58<span class="n">if you use every credit</span></td><td class="na">not listed</td><td>$9.28</td><td>$4.79</td></tr>
+<tr><td><b>Same, if half the plan goes unused</b></td><td class="o">$4.54</td><td>$5.16</td><td class="na">not listed</td><td>$9.28</td><td>$4.79</td></tr>
+</table><p class="fine">Monthly plans are shown because on OpenDirector you can buy credits one time, with no plan. <b>Paying Higgsfield or Magnific for a full year brings their price per credit down</b>, and Higgsfield has a Christmas sale on yearly plans right now. Terms read 23 Dec 2026.</p></div><div class="foot"><span class="mono num"><b>08</b> / 10</span><div class="bar"><i style="width:80.0%"></i></div><span class="mono sect">Plans</span></div><div class="grain"></div></section>
+<section><div class="gridov"></div><div class="top"><div class="lock"><img src="assets/logos/od-white.png" alt="OpenDirector"></div><span class="mono meta">OpenDirector · Prices for Zudo · 23 Dec 2026</span></div><div class="hd"><div><span class="kick">How we worked it out</span><h2>Check <em>every number</em></h2></div></div><div class="body"><table class="src">
+<tr><td>OpenDirector</td><td>Live price list in the app. 1 credit = $1 before tax. In India, ₹112 with GST. <a href="https://opendirector.co/pricing">opendirector.co/pricing</a></td></tr>
+<tr><td>Higgsfield</td><td>Credits quoted by Higgsfield for a 10-second clip × $129 ÷ 3,000 credits (Ultra, monthly, after the first-month offer). <a href="https://higgsfield.ai/pricing.md">higgsfield.ai/pricing.md</a></td></tr>
+<tr><td>Magnific</td><td>Credits on its price page × ₹7,350 ÷ 125,000 credits (Pro, monthly, before tax). <a href="https://www.magnific.com/pricing">magnific.com/pricing</a></td></tr>
+<tr><td>fal</td><td>Price on each model’s page. Seedance is billed by tokens: width × height × 24 ÷ 1,024 for each second. <a href="https://fal.ai/models">fal.ai/models</a></td></tr>
+<tr><td>OpenRouter</td><td>Model price + the 5.5% fee for adding credits by card. <a href="https://openrouter.ai/pricing">openrouter.ai/pricing</a></td></tr>
+</table><p class="fine">All read on 23 Dec 2026. Every dollar price is before tax. Higgsfield is its US price; India can differ. Magnific is converted at $1 = ₹92.82. Clips made from text or pictures, with sound where the model makes it. Using a video as a reference is priced differently on every platform. These prices change often, so check again before you budget.</p></div><div class="foot"><span class="mono num"><b>09</b> / 10</span><div class="bar"><i style="width:90.0%"></i></div><span class="mono sect">Sources</span></div><div class="grain"></div></section>
+<section><div class="gridov"></div><div class="top"><div class="lock"><img src="assets/logos/od-white.png" alt="OpenDirector"></div><span class="mono meta">OpenDirector · Prices for Zudo · 23 Dec 2026</span></div><div class="glow" style="left:1000px;top:500px;width:800px;height:500px;background:rgba(255,61,139,.16)"></div><div class="hd"><div><span class="kick">Next step</span><h2>Start with <em>one of each format</em></h2></div></div><div class="body"><div class="st">
+<div><p class="no">1</p><h3>Send four scripts</h3><p>One for each format you make: voiceover, talking, animated and drama.</p></div>
+<div><p class="no">2</p><h3>Make them on OpenDirector</h3><p>Use the model we picked for each format, so you see the quality and the real bill.</p></div>
+<div><p class="no">3</p><h3>Compare the bill</h3><p>Put it next to what the same four videos cost you today. Then decide.</p></div>
+</div><a class="link" href="https://opendirector.co">opendirector.co</a></div><div class="foot"><span class="mono num"><b>10</b> / 10</span><div class="bar"><i style="width:100.0%"></i></div><span class="mono sect">Next step</span></div><div class="grain"></div></section>
+</div>
+<div id="lb"><video controls playsinline></video><span class="x">Esc / click outside to close</span></div>
+<div class="hint">← → · F fullscreen</div>
+<script>
+(()=>{
+  const st=document.getElementById('stage'), ss=[...st.children];
+  const fit=()=>{const k=Math.min(innerWidth/1920,innerHeight/1080); st.style.transform=`translate(-50%,-50%) scale(${k})`;};
+  addEventListener('resize',fit); fit();
+  let cur=-1;
+  const go=n=>{n=Math.max(0,Math.min(ss.length-1,n)); if(n===cur) return; if(cur>=0) ss[cur].classList.remove('on'); cur=n; ss[n].classList.add('on');
+    history.replaceState(null,'','#'+(n+1));
+    document.querySelectorAll('#stage video').forEach(v=>{ if(!ss[n].contains(v)) v.pause(); });
+    ss[n].querySelectorAll('video[data-src]').forEach(v=>{ if(!v.src) v.src=v.dataset.src; v.muted=true; v.play().catch(()=>{}); });};
+  go((parseInt(location.hash.slice(1))||1)-1);
+  addEventListener('keydown',e=>{const k=e.key;
+    if(lb.classList.contains('on')){ if(k==='Escape') closeLB(); return; }
+    if(['ArrowRight','PageDown','Enter',' '].includes(k)){e.preventDefault();go(cur+1);}
+    else if(['ArrowLeft','PageUp','Backspace'].includes(k)){e.preventDefault();go(cur-1);}
+    else if(k==='Home')go(0); else if(k==='End')go(ss.length-1);
+    else if(k==='f'||k==='F'){document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen().catch(()=>{});}
+  });
+  const lb=document.getElementById('lb'), lbv=lb.querySelector('video');
+  const closeLB=()=>{ lbv.pause(); lbv.removeAttribute('src'); lbv.load(); lb.classList.remove('on'); };
+  addEventListener('click',e=>{ if(e.target.closest('a')) return;
+    if(lb.classList.contains('on')){ if(!e.target.closest('#lb video')) closeLB(); return; }
+    const vc=e.target.closest('.vc'); if(vc){ const v=vc.querySelector('video'); v.pause(); lbv.src=v.dataset.src; lbv.muted=false; lb.classList.add('on'); lbv.play().catch(()=>{}); return; } go(e.clientX>innerWidth*0.3?cur+1:cur-1); });
+  let tx=null; addEventListener('touchstart',e=>tx=e.touches[0].clientX,{passive:true});
+  addEventListener('touchend',e=>{ if(tx===null) return; const dx=e.changedTouches[0].clientX-tx; if(Math.abs(dx)>40) go(cur+(dx<0?1:-1)); tx=null; });
+})();
+</script>
+</body></html>
