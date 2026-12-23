@@ -21,7 +21,7 @@
  },
  "image_each": {
   "GPT Image 2.6|2K, high":{"od":0.08,"hf_cr":2.0,"fal":0.08,"or":0.08},
-  "Nano Banana 3|2K":{"od":0.0704,"hf_cr":0.75,"mg_cr":65,"fal":0.0593,"or":0.0504},
+  "Nano Banana 3|2K":{"od":0.142,"hf_cr":0.75,"mg_cr":65,"fal":0.0593,"or":0.0504},
   "Seedream 5.0 Pro|2K":{"od":0.10,"hf_cr":2.5,"mg_cr":175,"fal":0.135,"or":0.09}
  },
  "od_extra": {"seedance_2_6_flash_480p":0.0554,"upscale_1080p_per_s":0.0138}

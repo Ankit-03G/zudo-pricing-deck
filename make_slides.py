@@ -25,7 +25,7 @@ KEY='<span class="key"></span><b>Green = lowest regular price in the row.</b> '
 W={}
 mini,omni,f26=V['Seedance 2.0 Mini|720p'],V['Gemini Omni Flash 1.2|720p'],V['Seedance 2.6 Flash|720p']
 E=P['od_extra']; dr=E['seedance_2_6_flash_480p']+E['upscale_1080p_per_s']; up=E['upscale_1080p_per_s']*60
-nb=I['Nano Banana 3|2K']['od']; mix=40*mini['od']+5*nb
+still=I['GPT Image 2.6|2K, high']['od']; mix=40*mini['od']+5*still
 W['cover']='''<section class="s-cover"><div class="glow" style="left:1100px;top:100px;width:760px;height:760px;background:rgba(255,61,139,.22)"></div>
 <div class="copy"><div class="lockup"><img class="od" src="assets/logos/od-white.png" alt="OpenDirector"><span class="x">for</span><img class="zu" src="assets/logos/zudo.png" alt=""><span class="zn">Zudo</span></div>
 <h1>What your<br>AI videos<br><em>will cost.</em></h1><p class="sub">OpenDirector next to Higgsfield, Magnific, fal and OpenRouter. Same models, same clip length.</p></div>
@@ -45,11 +45,11 @@ W['newest']=f'''<section>{hd('Video models · newest','Price of one <em>10-secon
 W['others']=f'''<section>{hd('Video models · other Seedance and Kling','Price of one <em>10-second clip</em>','Kling costs less on other platforms. For most of your formats, Seedance 2.0 Mini or Omni does the job for less than any Kling price here.')}<div class="body">
 {table('Model',[row(k,V[k],10) for k in list(V)[6:]],10,rp=19)}
 <p class="fine">{KEY}Kling 4.5 is 68% off on Higgsfield until 3 January 2027; the regular price is worked out from that offer. “Not listed” = no price on that platform’s public price list. Prices read {P['read']}.</p></div></section>'''
-W['images']=f'''<section>{hd('Image models','Price of <em>one image</em>','A 1-minute video usually needs only a few images, so clips decide most of the bill.')}<div class="body">
+W['images']=f'''<section>{hd('Image models','Price of <em>one image</em>','Use GPT Image 2.6 for stills: the lowest price here. Nano Banana 3 costs less on the other platforms.')}<div class="body">
 {table('Model',[row(k,I[k],1,3) for k in I],1,3,rp=30)}
-<p class="fine">{KEY}GPT Image 2.6 is billed by usage, so its price is an estimate for one high-quality 2K image. OpenDirector’s Nano Banana 3 price includes a $0.02 fee per image. Reference images you attach add a little. Magnific lists GPT Image 2.6 at medium quality only. Prices read {P['read']}.</p></div></section>'''
+<p class="fine">{KEY}GPT Image 2.6 is billed by usage, so its price is an estimate for one high-quality 2K image. OpenDirector’s Nano Banana 3 price is the average real bill for a week of images. For fal and OpenRouter it is the picture alone: the model’s thinking and your reference images add to it. Magnific lists GPT Image 2.6 at medium quality only. Prices read {P['read']}.</p></div></section>'''
 W['vo']=f'''<section>{hd('Voiceover with B-rolls','Your main format, <em>at three prices</em>')}<div class="body"><div class="vo"><div class="pic"><img src="assets/img/vo.jpg" alt="Voiceover video frame"></div><div>
-<div class="op pk"><div><h3>Clips and still images <i>· lowest cost</i></h3><p>40 seconds of Seedance 2.0 Mini clips at 720p. The other 20 seconds are 5 still images with a slow zoom or pan added in the edit.</p></div><div class="v">{d(mix)}<small>{rs(mix)}</small></div></div>
+<div class="op pk"><div><h3>Clips and still images <i>· lowest cost</i></h3><p>40 seconds of Seedance 2.0 Mini clips at 720p. The other 20 seconds are 5 GPT Image 2.6 stills with a slow zoom or pan added in the edit.</p></div><div class="v">{d(mix)}<small>{rs(mix)}</small></div></div>
 <div class="op"><div><h3>All clips, Seedance 2.0 Mini <i>· our usual pick</i></h3><p>Every shot moves. 720p, 4 to 15 seconds a clip, and it keeps the same person or product from your reference pictures.</p></div><div class="v">{d(mini['od']*60)}<small>{rs(mini['od']*60)}</small></div></div>
 <div class="op"><div><h3>All clips, Seedance 2.6 Flash <i>· newest</i></h3><p>The latest Flash model at 720p. Use it for the shots where Mini is not good enough.</p></div><div class="v">{d(f26['od']*60)}<small>{rs(f26['od']*60)}</small></div></div>
 </div></div><p class="fine">For 1 minute of finished video with no retakes. Dollar prices are before tax. Voiceover and music are extra. Upscaling to 1080p adds about {d(up)} a minute.</p></div></section>'''
