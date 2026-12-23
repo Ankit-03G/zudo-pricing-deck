@@ -6,7 +6,9 @@
   "magnific_per_credit_inr": "7350/112500 (Pro, monthly, before tax)",
   "openrouter_fee": 0.055,
   "seedance_tokens_per_second": "width*height*24/1024: 720p 21600",
-  "higgsfield_credits": "regular credits on its Generate button (the crossed-out number when a sale is on), 10-second clip"
+  "higgsfield_credits": "regular credits on its Generate button (the crossed-out number when a sale is on), 10-second clip",
+  "lemonpeel_per_credit_inr": "8999/45000 (Director, monthly, before tax)",
+  "lemonpeel_credits": "Generate button in its app, read 16 Dec 2026 (Seedance 2.5 720p doubled from 5 s)"
  },
  "video_per_second": {
   "Seedance 2.6 Flash|720p": {
@@ -39,7 +41,8 @@
    "od": 0.07065,
    "hf_cr": 2.25,
    "fal": 0.0819,
-   "or": 0.069504
+   "or": 0.069504,
+   "lp_cr": 82
   },
   "Seedance 2.0 Mini|720p": {
    "od": 0.0756,
@@ -48,7 +51,8 @@
    "or_tok": [
     0.0035,
     21600
-   ]
+   ],
+   "lp_cr": 155
   },
   "Seedance 2.5 Flash|720p": {
    "od": 0.1663,
@@ -57,7 +61,8 @@
    "or_tok": [
     0.007,
     21600
-   ]
+   ],
+   "lp_cr": 302.4
   },
   "Seedance 2.5|720p": {
    "od": 0.2541,
@@ -66,13 +71,15 @@
    "or_tok": [
     0.0107,
     21600
-   ]
+   ],
+   "lp_cr": 473
   },
   "Kling 4.0|1080p": {
    "od": 0.282,
    "hf_cr": 3.75,
    "mg_cr": 280,
-   "fal": 0.235
+   "fal": 0.235,
+   "lp_cr": 235
   },
   "Kling 4.5 Preview|1080p": {
    "od": 0.2952,
@@ -87,14 +94,16 @@
    "hf_cr": 1.75,
    "mg_cr": 65,
    "fal": 0.0593,
-   "or": 0.0504
+   "or": 0.0504,
+   "lp_cr": 51
   },
   "Seedream 5.0 Pro|2K": {
    "od": 0.1,
    "hf_cr": 3.0,
    "mg_cr": 175,
    "fal": 0.135,
-   "or": 0.09
+   "or": 0.09,
+   "lp_cr": 68
   }
  },
  "od_extra": {
