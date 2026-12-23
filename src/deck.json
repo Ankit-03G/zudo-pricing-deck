@@ -5,14 +5,12 @@
   "cover",
   "grid",
   "s26",
-  "s25",
-  "daily",
+  "omni",
+  "mini",
   "kling",
-  "images",
+  "rates",
   "all",
-  "minute",
-  "p_plans",
-  "start"
+  "p_plans"
  ],
  "sections": [
   {
@@ -24,16 +22,16 @@
    "start": "grid"
   },
   {
-   "name": "Your budget",
-   "start": "minute"
+   "name": "Our prices",
+   "start": "rates"
+  },
+  {
+   "name": "Full table",
+   "start": "all"
   },
   {
    "name": "Proof",
    "start": "p_plans"
-  },
-  {
-   "name": "Next step",
-   "start": "start"
   }
  ]
 }
