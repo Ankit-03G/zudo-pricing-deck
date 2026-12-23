@@ -8,12 +8,21 @@
   "s25",
   "omni",
   "mini",
-  "even",
   "kling",
   "images",
   "minute",
   "start",
   "all",
+  "p_plans",
+  "p_26f",
+  "p_26",
+  "p_25f",
+  "p_25",
+  "p_omni",
+  "p_mini",
+  "p_k4",
+  "p_k45",
+  "p_img",
   "sources"
  ],
  "sections": [
@@ -36,6 +45,10 @@
   {
    "name": "Backup",
    "start": "all"
+  },
+  {
+   "name": "Proof",
+   "start": "p_plans"
   }
  ]
 }
