@@ -69,7 +69,7 @@ W['minute']=f'''<section>{hd('Format by format','What <em>1 minute</em> costs on
 W['plans']=f'''<section>{hd('Plans and credits','What you pay <em>before you start</em>')}<div class="body"><table style="--rp:26px;font-size:28px">
 <tr><th></th><th class="o">OpenDirector</th><th>Higgsfield<small>Ultra</small></th><th>Magnific<small>Pro</small></th><th>fal</th><th>OpenRouter</th></tr>
 <tr><td><b>Monthly fee</b></td><td class="o">None<span class="n">plans are optional</span></td><td>$129</td><td>₹7,350 + tax</td><td>None</td><td>None</td></tr>
-<tr><td><b>Unused credits</b></td><td class="o">Never expire<span class="n">one-time credits</span></td><td>Expire each month</td><td>Don’t roll over</td><td class="na">no plan</td><td class="na">no plan</td></tr>
+<tr><td><b>Unused credits</b></td><td class="o">No monthly plan to use up<span class="n">buy credits one time</span></td><td>Expire each month</td><td>Don’t roll over</td><td class="na">no plan</td><td class="na">no plan</td></tr>
 <tr><td><b>1 minute of Seedance 2.0 Mini</b></td><td class="o">{d(mini['od']*60)}</td><td>{d(mini['hf']*60)}<span class="n">if you use every credit</span></td><td class="na">not listed</td><td>{d(mini['fal']*60)}</td><td>{d(mini['or']*60)}</td></tr>
 <tr><td><b>Same, if half the plan goes unused</b></td><td class="o">{d(mini['od']*60)}</td><td>{d(mini['hf']*120)}</td><td class="na">not listed</td><td>{d(mini['fal']*60)}</td><td>{d(mini['or']*60)}</td></tr>
 </table><p class="fine">Monthly plans are shown because on OpenDirector you can buy credits one time, with no plan. <b>Paying Higgsfield or Magnific for a full year brings their price per credit down</b>, and Higgsfield has a Christmas sale on yearly plans right now. Terms read {P['read']}.</p></div></section>'''
