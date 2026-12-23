@@ -83,21 +83,16 @@ RT=json.loads((R/'src/rates.json').read_text())
 USE=[('a','A person talking to camera',['Omni Flash 1.2'],['Seedance 2.6']),('b','B-rolls under a voiceover',['Seedance 2.0 Mini'],['Seedance 2.6 Flash','Omni Flash 1.2']),('c','Drama and cinematic shots',['Seedance 2.6'],['Seedance 2.5','Kling 4.0'])]
 for k,v in V.items():  # the list must agree with the comparison
     m,q=k.replace('Gemini ','').split('|'); x=dict(sum((RT[g] for g in RT if isinstance(RT[g],list)),[]))[m][q]; assert abs(x-v['od'])<1e-9,(k,x,v['od'])
-SLOT={'360p':0,'480p':0,'720p':1,'768p':1,'1080p':2,'2K':2,'4K':3}; STD=['480p','720p','1080p','4K']
-def rate(g):
-    o=f'<div class="rt"><h3>{g}</h3><table><tr><th></th>'+''.join(f'<th>{s}</th>' for s in STD)+'</tr>'
-    for m,qs in RT[g]:
-        dots=''.join(f'<i class="dot k{u}">{u.upper()}</i>' for u,_,b,_a in USE if m in b)
-        o+=f'<tr class="{"pick" if dots else ""}"><td>{m}{dots}</td>'
-        if 'any' in qs: o+=f'<td colspan="4" class="any">{d(qs["any"]*10)} <small>any quality</small></td></tr>'; continue
-        c=['']*4
-        for q,v in qs.items(): c[SLOT[q]]=d(v*10)+('' if q in STD else f'<small>{q}</small>')
-        o+=''.join(f'<td>{x}</td>' for x in c)+'</tr>'
-    return o+'</table></div>'
-W['rates']=f"""<section>{hd('OpenDirector prices','Which model, <em>and what it costs</em>')}<div class="body rates"><table class="use"><tr><th>When you make</th><th>Best model to use</th><th>Also good</th></tr>
+def names(g):
+    o=''
+    for m,_q in RT[g]:
+        dots=''.join(f'<i class="dot k{u}">{u.upper()}</i>' for u,_w,b,_a in USE if m in b)
+        o+=f'<li class="{"pick" if dots else ""}">{m}{dots}</li>'
+    return f'<div class="rt"><h3>{g}</h3><ul>{o}</ul></div>'
+W['rates']=f"""<section>{hd('Models on OpenDirector','Which model <em>to use</em>')}<div class="body rates"><table class="use"><tr><th>When you make</th><th>Best model to use</th><th>Also good</th></tr>
 {''.join(f'<tr><td><i class="dot k{u}">{u.upper()}</i>{w}</td><td class="bst">{" or ".join(b)}</td><td>{" or ".join(a)}</td></tr>' for u,w,b,a in USE)}</table>
-<div class="rts">{''.join(rate(g) for g in ('Seedance','Omni, Veo and MiniMax','Kling'))}</div>
-<p class="fine">Price of a 10-second clip with sound, before tax. A, B and C mark the best model for each use. Live rates, read {RT['read']}.</p></div></section>"""
+<div class="rts">{''.join(names(g) for g in ('Seedance','Omni, Veo and MiniMax','Kling'))}</div>
+<p class="fine">A, B and C mark the best model for each use.</p></div></section>"""
 ORSRC='' if NO else '<tr><td>OpenRouter</td><td>Model price + 5.5%. The fee is charged when you buy credits by card, so it is added to every price here. <a href="https://openrouter.ai/pricing">openrouter.ai/pricing</a></td></tr>\n'
 W['sources']=f'''<section>{hd('Backup','Where the <em>prices come from</em>')}<div class="body"><table class="src">
 <tr><td>OpenDirector</td><td>Credits on the Generate button in the app. 1 credit = $1 before tax. In India, ₹112 with GST. <a href="https://opendirector.co/pricing">opendirector.co/pricing</a></td></tr>
@@ -144,5 +139,5 @@ for k in order+proofs:
     if NO: assert 'openrouter' not in W[k].lower() and '5.5%' not in W[k],k
     (R/f'src/slides/{PRE}{k}.html').write_text(W[k])
 def deck(name,title,meta,o,sec): (R/f'src/{name}.json').write_text(json.dumps({'title':title,'meta':meta,'order':[PRE+x for x in o],'sections':[{'name':a,'start':PRE+b} for a,b in sec]},indent=1))
-deck('compare' if NO else 'deck','OpenDirector for Zudo · AI video prices','OpenDirector · Prices for Zudo · 23 Dec 2026',order,[('Intro','cover'),('Compare','grid'),('Our prices','rates'),('Full table','all'),('Proof','p_plans')])
+deck('compare' if NO else 'deck','OpenDirector for Zudo · AI video prices','OpenDirector · Prices for Zudo · 23 Dec 2026',order,[('Intro','cover'),('Compare','grid'),('Models','rates'),('Full table','all'),('Proof','p_plans')])
 deck('compare-proof' if NO else 'proof','Proof of every price · OpenDirector for Zudo','Proof of every price · 23 Dec 2026',proofs,[('Video','p_26f'),('Pictures','p_img'),('Sources','sources')])
