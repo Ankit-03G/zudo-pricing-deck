@@ -45,6 +45,7 @@ def model(k,mul=10,n=2):
 def pct(k,x): return round((1-V[k]['od']/V[k][x])*100)
 one='One 10-second clip'
 SALE='First-month offers are not counted. '
+KN='Kling is our price for Zudo, the same as Kling’s official price. '
 # 2: who costs more, by model
 T=6
 def cell(o,v,x):
@@ -52,21 +53,20 @@ def cell(o,v,x):
     p=(v/o-1)*100
     if abs(p)<=T: return '<td class="g1"><b>=</b>About the same</td>'
     return '<td class="g2"><b>✓</b>We’re cheaper</td>' if p>0 else '<td class="g3"><b>▲</b>We’re costlier</td>'
-G=[('Seedance 2.6 Flash',V['Seedance 2.6 Flash|720p']),('Seedance 2.6',V['Seedance 2.6|720p']),('Seedance 2.5',V['Seedance 2.5|720p']),('Omni Flash 1.2',omni),('Seedance 2.0 Mini',mini),('Kling 4.0',V['Kling 4.0|1080p']),('Kling 4.5 Preview',V['Kling 4.5 Preview|1080p']),('Seedream 5.0 Pro',I['Seedream 5.0 Pro|2K']),('Nano Banana 3',I['Nano Banana 3|2K'])]
+G=[('Seedance 2.6 Flash',V['Seedance 2.6 Flash|720p']),('Seedance 2.6',V['Seedance 2.6|720p']),('Seedance 2.5 Flash',V['Seedance 2.5 Flash|720p']),('Seedance 2.5',V['Seedance 2.5|720p']),('Omni Flash 1.2',omni),('Seedance 2.0 Mini',mini),('Kling 4.0',V['Kling 4.0|1080p']),('Kling 4.5 Preview',V['Kling 4.5 Preview|1080p']),('Seedream 5.0 Pro',I['Seedream 5.0 Pro|2K'])]
 W['grid']=f"""<section>{hd('All five platforms' if NO else 'All six platforms','Good on <em>Seedance and Omni</em>','OpenDirector against each platform, on monthly plans.')}<div class="body"><table class="grid"><tr><th></th><th>Higgsfield</th><th>Magnific</th><th>Lemonpeel</th><th>fal</th>{"" if NO else "<th>OpenRouter</th>"}</tr>
 {''.join(f'<tr><td>{m}</td>'+''.join(cell(c['od'],c[x],x) for x in C[1:])+'</tr>' for m,c in G)}
-</table><p class="fine">{SALE}{"" if NO else f"“About the same” = within {T}%. "}<a href="{PROOF}">See how we got each price</a>. Read {P['read']}.</p></div></section>"""
-A,B='Seedance 2.6 Flash|720p','Seedance 2.6|720p'; LESS=min(pct(A,'fal'),pct(B,'fal'))
+</table><p class="fine">{SALE}“About the same” = within {T}%. {KN}<a href="{PROOF}">See how we got each price</a>. Read {P['read']}.</p></div></section>"""
+A,B='Seedance 2.6 Flash|720p','Seedance 2.6|720p'; A5,B5='Seedance 2.5 Flash|720p','Seedance 2.5|720p'; LESS=min(pct(A5,'fal'),pct(B5,'fal'))
 RB0=round(dr*60*112)
-W['s26']=f"""<section>{hd('Seedance 2.6 · newest',f'<em>{LESS}% less</em> than fal')}<div class="body two">
-{cols('Seedance 2.6 Flash',one+', 720p',model(A))}{cols('Seedance 2.6',one+', 720p',model(B))}
-<p class="fine">{SALE}Read {P['read']}.</p></div></section>"""
-A5,B5='Seedance 2.5 Flash|720p','Seedance 2.5|720p'
+W['s25']=f"""<section>{hd('Seedance 2.5',f'<em>{LESS}% less</em> than fal')}<div class="body two">
+{cols('Seedance 2.5 Flash',one+', 720p',model(A5))}{cols('Seedance 2.5',one+', 720p',model(B5))}
+<p class="fine">{SALE}Against Higgsfield, we are {pct(A5,'hf')}% less on Seedance 2.5 Flash and {pct(B5,'hf')}% less on Seedance 2.5. Magnific shows no price for these models. Read {P['read']}.</p></div></section>"""
 up10=(V[A]['od']+E['upscale_1080p_per_s'])*10; K='Kling 4.0|1080p'
-W['kling']=f"""<section>{hd('Kling','On Kling, <em>others cost less</em>')}<div class="body"><div class="two">
+W['kling']=f"""<section>{hd('Kling','Kling, at <em>Kling’s own price</em>')}<div class="body"><div class="two">
 {cols('Kling 4.0','One 10-second clip, 1080p',model(K))}
 {cols('Kling 4.5 Preview','One 10-second clip, 1080p',model('Kling 4.5 Preview|1080p'))}</div>
-<p class="fine">{SALE}On Kling 4.5 we are below Higgsfield and Lemonpeel, above Magnific and fal. {"" if NO else "OpenRouter does not list Kling. "}For a lower price with us, try Seedance 2.6 Flash: {d(up10)} for 10 seconds, upscaled to 1080p. Read {P['read']}.</p></div></section>"""
+<p class="fine">{SALE}{KN}{"" if NO else "OpenRouter does not list Kling. "}Read {P['read']}.</p></div></section>"""
 SD,NB='Seedream 5.0 Pro|2K','Nano Banana 3|2K'; g6=0.22; gh=2*HF
 rb=lambda x:round(x*112)
 mm=[('Seedance 2.6 Flash','480p, upscaled to 1080p',dr*60),('Omni Flash 1.2','720p',omni['od']*60),('Seedance 2.0 Mini','720p',mini['od']*60),('Seedance 2.6 Flash','720p',f26['od']*60),('Seedance 2.5','720p',V[B5]['od']*60),('Seedance 2.6','720p',V[B]['od']*60)]
@@ -82,7 +82,7 @@ W['mini']=f"""<section>{hd('Seedance 2.0 Mini','For B-rolls, <em>we cost the lea
 RT=json.loads((R/'src/rates.json').read_text())
 USE=[('a','A person talking to camera',['Omni Flash 1.2'],['Seedance 2.6']),('b','B-rolls under a voiceover',['Seedance 2.0 Mini'],['Seedance 2.6 Flash','Omni Flash 1.2']),('c','Drama and cinematic shots',['Seedance 2.6'],['Seedance 2.5','Kling 4.0'])]
 for k,v in V.items():  # the list must agree with the comparison
-    m,q=k.replace('Gemini ','').split('|'); x=dict(sum((RT[g] for g in RT if isinstance(RT[g],list)),[]))[m][q]; assert abs(x-v['od'])<1e-9,(k,x,v['od'])
+    m,q=k.replace('Gemini ','').split('|'); x=dict(sum((RT[g] for g in RT if isinstance(RT[g],list)),[]))[m][q]; assert abs(x-P['video_per_second'][k].get('od_app',v['od']))<1e-9,(k,x,v['od'])
 def names(g):
     o=''
     for m,_q in RT[g]:
@@ -95,14 +95,14 @@ W['rates']=f"""<section>{hd('Models on OpenDirector','Which model <em>to use</em
 <p class="fine">A, B and C mark the best model for each use.</p></div></section>"""
 ORSRC='' if NO else '<tr><td>OpenRouter</td><td>Model price + 5.5%. The fee is charged when you buy credits by card, so it is added to every price here. <a href="https://openrouter.ai/pricing">openrouter.ai/pricing</a></td></tr>\n'
 W['sources']=f'''<section>{hd('Backup','Where the <em>prices come from</em>')}<div class="body"><table class="src">
-<tr><td>OpenDirector</td><td>Credits on the Generate button in the app. 1 credit = $1 before tax. In India, ₹112 with GST. <a href="https://opendirector.co/pricing">opendirector.co/pricing</a></td></tr>
+<tr><td>OpenDirector</td><td>Credits on the Generate button in the app. 1 credit = $1 before tax. In India, ₹112 with GST. Kling is our price for Zudo: Kling’s official price, from <a href="https://kling.ai/dev/pricing">kling.ai/dev/pricing</a>. <a href="https://opendirector.co/pricing">opendirector.co/pricing</a></td></tr>
 <tr><td>Higgsfield</td><td>Regular credits on its Generate button (the crossed-out number when it shows two) × $129 ÷ 3,000 credits. That is Ultra, monthly, at the price it renews at. <a href="https://higgsfield.ai/pricing">higgsfield.ai/pricing</a></td></tr>
 <tr><td>Magnific</td><td>Credits on its price page × ₹7,350 ÷ 112,500 credits (Pro, monthly, before tax). Its Generate screen hides the credits unless you have a paid plan. <a href="https://www.magnific.com/pricing">magnific.com/pricing</a></td></tr>
 <tr><td>Lemonpeel</td><td>Credits on its Generate button × ₹8,999 ÷ 45,000 credits (Director, monthly, before tax). Its Enterprise rate is about half of that. <a href="https://www.lemonpeel.ai/pricing">lemonpeel.ai/pricing</a></td></tr>
 <tr><td>fal</td><td>Price on each model’s page. Seedance is billed by tokens: width × height × 24 ÷ 1,024 for each second. <a href="https://fal.ai/models">fal.ai/models</a></td></tr>
-{ORSRC}</table><p class="fine">All read on {P['read']}, except Lemonpeel’s pictures (16 Dec). Every dollar price is before tax. Magnific and Lemonpeel are converted at $1 = ₹{INR}. Clips made from text or pictures, with sound where the model makes it. Using a video as a reference is priced differently on every platform. These prices change often, so check again before you budget. <a href="{MAIN}">Back to the deck</a>.</p></div></section>'''
-W['all']=f"""<section>{hd('Full table','Every price, <em>side by side</em>')}<div class="body"><div class="allp">{table("10-second clip, or one picture",[row(k,V[k],10) for k in V]+[row(k,I[k],1,3) for k in (SD,NB)],10,rp=3)}</div>
-<p class="fine">{KEY}Read {P['read']}, Lemonpeel’s pictures on 16 Dec.</p></div></section>"""
+{ORSRC}</table><p class="fine">All read on {P['read']}, except Lemonpeel’s picture price (16 Dec). Every dollar price is before tax. Magnific and Lemonpeel are converted at $1 = ₹{INR}. Clips made from text or pictures, with sound where the model makes it. Using a video as a reference is priced differently on every platform. These prices change often, so check again before you budget. <a href="{MAIN}">Back to the deck</a>.</p></div></section>'''
+W['all']=f"""<section>{hd('Full table','Every price, <em>side by side</em>')}<div class="body"><div class="allp">{table("10-second clip, or one picture",[row(k,V[k],10) for k in V]+[row(k,I[k],1,3) for k in (SD,)],10,rp=3)}</div>
+<p class="fine">{KEY}{KN}Read {P['read']}, Lemonpeel’s picture price on 16 Dec.</p></div></section>"""
 # proof: a real capture from each platform, and the sum
 nm=lambda x:f'{x:,.0f}' if x==int(x) else f'{x:g}'
 def card(name,img,sm,res,cls='',no='No price shown'):
@@ -111,7 +111,7 @@ def card(name,img,sm,res,cls='',no='No price shown'):
 FT={'26':1,'26f':1}
 def proof(s,key,title,res):
     v=P['video_per_second'][key]; c=V[key]; h=v['hf_cr']*10
-    o=card(N['od'],'d_'+s,f"{c['od']*10:.2f} credits × $1",d(c['od']*10),'me')
+    o=card(N['od']+' · for Zudo','k_'+s,f"${v['od']} × 10 seconds, Kling’s official price",d(c['od']*10),'me') if 'od_app' in v else card(N['od'],'d_'+s,f"{c['od']*10:.2f} credits × $1",d(c['od']*10),'me')
     o+=card(N['hf'],'h_'+s,f"{nm(h)} credits × $129 ÷ 3,000",d(c['hf']*10))
     o+=card(N['mg'],'m_'+s,f"{nm(v['mg_cr']*10)} credits for 10 s × ₹7,350 ÷ 112,500 = ₹{v['mg_cr']*10*7350/112500:,.0f}",d(c['mg']*10)) if 'mg_cr' in v else card(N['mg'],'','It shows no price for this model at this size.','–')
     o+=card(N['lp'],'l_'+s,f"{nm(round(v['lp_cr']*10))} credits × ₹8,999 ÷ 45,000 = ₹{v['lp_cr']*10*8999/45000:,.0f}",d(c['lp']*10)) if 'lp_cr' in v else card(N['lp'],'','It is not in its list of models.','–',no='Not offered')
@@ -123,15 +123,12 @@ def proof(s,key,title,res):
     return f"""<section>{hd('Proof · 10-second clip, '+res,title)}<div class="body"><div class="pg">{o}</div></div></section>"""
 PF=[('26f',A,'Seedance 2.6 Flash','720p'),('26',B,'Seedance 2.6','720p'),('25f',A5,'Seedance 2.5 Flash','720p'),('25',B5,'Seedance 2.5','720p'),('omni','Gemini Omni Flash 1.2|720p','Omni Flash 1.2','720p'),('mini','Seedance 2.0 Mini|720p','Seedance 2.0 Mini','720p'),('k4',K,'Kling 4.0','1080p'),('k45','Kling 4.5 Preview|1080p','Kling 4.5 Preview','1080p')]
 for s,k,ti,r in PF: W['p_'+s]=proof(s,k,ti,r)
-W['p_plans']=f"""<section>{hd('Proof · plans','What <em>one credit</em> costs')}<div class="body"><div class="pg five {"four" if NO else ""}">
-{card(N['od'],'p_od','₹11,200 ÷ 100 credits = ₹112 with GST','$1','me')}{card(N['hf'],'p_hf','$129 (the renewal price) ÷ 3,000 credits','4.3¢')}{card(N['mg'],'p_mg','₹7,350 ÷ 112,500 credits = ₹0.065','0.07¢')}{card(N['lp'],'p_lp','₹8,999 ÷ 45,000 credits = ₹0.20','0.22¢')}{"" if NO else card(N['or'],'p_or','Fee on buying credits, so we add it to every OpenRouter price','+5.5%')}
-</div><p class="fine">A credit is a different size on each platform, so compare the clip price, not the credit price. fal has no credits: it charges dollars. Read {P['read']}. <a href="{PROOF}">See how we got each price</a>.</p></div></section>"""
-s=I[SD]; n=I[NB]
-W['p_img']=f"""<section>{hd('Proof · one 2K picture','Seedream and <em>Nano Banana</em>')}<div class="body"><div class="pg">
-{card('OpenDirector · Seedream','d_sd','0.1 credits × $1','10.0¢','me')}{card('Higgsfield · Seedream','h_sd','3 credits × $129 ÷ 3,000',f"{s['hf']*100:.1f}¢")}{"" if NO else card('OpenRouter · Seedream','o_sd','$0.090 + 5.5% card fee',f"{s['or']*100:.1f}¢")}
-{card('fal · Seedream','f_sd','$0.135 for a 2048 × 2048 picture','13.5¢')}{card('Higgsfield · Nano Banana 3','h_nb','1.75 credits × $129 ÷ 3,000',f"{n['hf']*100:.1f}¢")}{card('Lemonpeel · Nano Banana 3','l_nb','51 credits × ₹8,999 ÷ 45,000 = ₹10.2',f"{n['lp']*100:.1f}¢")}
+s=I[SD]; si=P['image_each'][SD]
+W['p_img']=f"""<section>{hd('Proof · one 2K picture','Seedream <em>5.0 Pro</em>')}<div class="body"><div class="pg">
+{card(N['od'],'d_sd','0.1 credits × $1',d(s['od'],3),'me')}{card(N['hf'],'h_sd','3 credits × $129 ÷ 3,000',d(s['hf'],3))}{card(N['mg'],'',f"{si['mg_cr']} credits × ₹7,350 ÷ 112,500 = ₹{si['mg_cr']*7350/112500:.1f}",d(s['mg'],3),no='175 credits, on its price page')}
+{card(N['lp'],'',f"{si['lp_cr']} credits × ₹8,999 ÷ 45,000 = ₹{si['lp_cr']*8999/45000:.1f}",d(s['lp'],3),no='68 credits, read on 16 Dec')}{card(N['fal'],'f_sd','$0.135 for a 2048 × 2048 picture',d(s['fal'],3))}{"" if NO else card(N['or'],'o_sd','$0.090 + 5.5% card fee',d(s['or'],3))}
 </div></div></section>"""
-order=['cover','grid','s26','omni','kling','rates','all','p_plans']
+order=['cover','grid','s25','omni','kling','rates','all']
 proofs=['p_26f','p_26','p_25f','p_25','p_omni','p_mini','p_k4','p_k45','p_img','sources']
 for f in (R/'src/slides').glob('*.html'):
     if f.stem.startswith('n_')==NO and f.stem[len(PRE):] not in order+proofs: f.unlink()
@@ -139,5 +136,5 @@ for k in order+proofs:
     if NO: assert 'openrouter' not in W[k].lower() and '5.5%' not in W[k],k
     (R/f'src/slides/{PRE}{k}.html').write_text(W[k])
 def deck(name,title,meta,o,sec): (R/f'src/{name}.json').write_text(json.dumps({'title':title,'meta':meta,'order':[PRE+x for x in o],'sections':[{'name':a,'start':PRE+b} for a,b in sec]},indent=1))
-deck('compare' if NO else 'deck','OpenDirector for Zudo · AI video prices','OpenDirector · Prices for Zudo · 23 Dec 2026',order,[('Intro','cover'),('Compare','grid'),('Models','rates'),('Full table','all'),('Proof','p_plans')])
+deck('compare' if NO else 'deck','OpenDirector for Zudo · AI video prices','OpenDirector · Prices for Zudo · 23 Dec 2026',order,[('Intro','cover'),('Compare','grid'),('Models','rates'),('Full table','all')])
 deck('compare-proof' if NO else 'proof','Proof of every price · OpenDirector for Zudo','Proof of every price · 23 Dec 2026',proofs,[('Video','p_26f'),('Pictures','p_img'),('Sources','sources')])

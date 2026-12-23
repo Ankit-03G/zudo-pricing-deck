@@ -2,6 +2,7 @@
  "read": "23 Dec 2026",
  "inr": 92.82,
  "basis": {
+  "kling_od": "Zudo price = Kling official developer price (kling.ai/dev/pricing, read 23 Dec 2026). od_app = the price in the app.",
   "higgsfield_per_credit_usd": "129/3000 (Ultra, monthly, the price it renews at)",
   "magnific_per_credit_inr": "7350/112500 (Pro, monthly, before tax)",
   "openrouter_fee": 0.055,
@@ -76,14 +77,16 @@
    "lp_cr": 472.8
   },
   "Kling 4.0|1080p": {
-   "od": 0.282,
+   "od": 0.235,
+   "od_app": 0.282,
    "hf_cr": 3.75,
    "mg_cr": 280,
    "fal": 0.235,
    "lp_cr": 235
   },
   "Kling 4.5 Preview|1080p": {
-   "od": 0.2952,
+   "od": 0.246,
+   "od_app": 0.2952,
    "hf_cr": 7.75,
    "mg_cr": 330,
    "fal": 0.246,

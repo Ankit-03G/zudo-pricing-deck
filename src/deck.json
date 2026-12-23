@@ -4,12 +4,11 @@
  "order": [
   "cover",
   "grid",
-  "s26",
+  "s25",
   "omni",
   "kling",
   "rates",
-  "all",
-  "p_plans"
+  "all"
  ],
  "sections": [
   {
@@ -27,10 +26,6 @@
   {
    "name": "Full table",
    "start": "all"
-  },
-  {
-   "name": "Proof",
-   "start": "p_plans"
   }
  ]
 }
